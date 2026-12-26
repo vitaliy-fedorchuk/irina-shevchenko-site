@@ -34,7 +34,7 @@
       --title-size: 15rem;
       --title-blur: 1.4px;
       --fg-blur: 1.6px;
-      --subject-height: 82%;
+      --subject-height: 95%;
       --display-font: 'Felidae', 'Cormorant Garamond', Georgia, serif;
 
       /* Theme tokens (default: Muted Blue #315C78) */
@@ -2667,20 +2667,7 @@
     }
   </style>
 </head>
-<body data-cursor="sparkle" class="has-custom-cursor">
-  <!-- Custom Editorial Cursor Overlay -->
-  <div class="cursor-root" id="cursorRoot" aria-hidden="true">
-    <div class="c-aura" id="cAura"></div>
-    <div class="c-ring" id="cRing"></div>
-    <div class="c-dot" id="cDot"></div>
-    <div class="c-star" id="cStar">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z"/>
-      </svg>
-    </div>
-    <div class="c-pill" id="cPill"><span id="cPillText">ПЕРЕЙТИ ↗</span></div>
-  </div>
-
+<body>
   <!-- 5-Column Wipe Transition Overlay (aligned pixel-for-pixel with hero grid) -->
   <div data-transition-wrap class="transition" id="transitionWrap">
     <div class="transition__panels">
@@ -2731,15 +2718,7 @@
       </svg>
     </div>
 
-    <!-- LAYER 2: Giant Editorial Title BEHIND Subject -->
-    <div class="hero__title-layer" id="titleLayer" aria-hidden="true">
-      <h1 class="hero__title">
-        <span class="hero__title-line" id="line1Out">Ирина</span>
-        <span class="hero__title-line" id="line2Out">Шевченко</span>
-      </h1>
-    </div>
-
-    <!-- LAYER 3: Transparent Cutout Woman Video (v2-ver2) -->
+    <!-- LAYER 2: Transparent Cutout Woman Video (v2-ver2, enlarged hero focus) -->
     <div class="hero__subject-layer">
       <video
         id="fgVideo"
@@ -2755,27 +2734,7 @@
       <canvas id="fgCanvas" class="hero__subject-canvas"></canvas>
     </div>
 
-    <!-- LAYER 4: 4 Floating Editorial Blocks (Readable Manrope + Sand Micro-Labels, strictly mirrored in Col 1 & Col 5) -->
-    <div class="hero__micro-layer">
-      <div class="hero__note hero__note--tl">
-        <span class="hero__note-label">&#10022; Специализация</span>
-        Детский, подростковый и&nbsp;кризисный психолог. 15&nbsp;лет опыта с&nbsp;детьми от&nbsp;3&nbsp;до&nbsp;18&nbsp;лет.
-      </div>
-      <div class="hero__note hero__note--bl">
-        <span class="hero__note-label">&#10022; Опыт и&nbsp;опора</span>
-        Мама четверых детей. Работаю в&nbsp;службе экстренной психологической помощи.
-      </div>
-      <div class="hero__note hero__note--tr">
-        <span class="hero__note-label">&#10022; Первая встреча</span>
-        Бесплатная онлайн-консультация&nbsp;&mdash; 30&nbsp;минут, без&nbsp;давления и&nbsp;обязательств.
-      </div>
-      <div class="hero__note hero__note--br">
-        <span class="hero__note-label">&#10022; Подход и&nbsp;формат</span>
-        Помогаю услышать то, что детям трудно выразить словами. Онлайн и&nbsp;Ростов-на-Дону.
-      </div>
-    </div>
-
-    <!-- LAYER 5: Illustrated Painterly Foreground Objects (Left & Right Corners) -->
+    <!-- LAYER 3: Illustrated Painterly Foreground Objects (Left & Right Corners) -->
     <div class="hero__leaves" id="leavesLayer" aria-hidden="true">
       <img
         id="fgLeftImg"
@@ -2833,7 +2792,7 @@
       <div class="hero__statement">
         <div class="hero__statement-body">
           <div class="hero__statement-kicker"><span>&#10022;</span> Кризисная помощь детям и&nbsp;родителям</div>
-          <p class="hero__statement-quote">&laquo;Я&nbsp;не&nbsp;хочу жить!&raquo;</p>
+          <h1 class="hero__statement-quote">&laquo;Я&nbsp;не&nbsp;хочу жить!&raquo;</h1>
           <p class="hero__statement-sub">Как вовремя понять, что вашему ребёнку нужна экстренная помощь?</p>
         </div>
         <div class="hero__statement-actions">
@@ -3196,7 +3155,6 @@
     const hero = document.getElementById('hero');
     const fgVideo = document.getElementById('fgVideo');
     const fgCanvas = document.getElementById('fgCanvas');
-    const titleLayer = document.getElementById('titleLayer');
     const leavesLayer = document.getElementById('leavesLayer');
     const transitionWrap = document.getElementById('transitionWrap');
 
@@ -3489,12 +3447,13 @@
       requestAnimationFrame(frame);
     })();
 
-    // Multi-plane 3D mouse parallax
+    // Subtle mouse parallax on foreground botanicals
     hero.addEventListener('pointermove', (e) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      titleLayer.style.transform = `translate3d(${nx * -18}px, ${ny * -10}px, 0)`;
-      leavesLayer.style.transform = `translate3d(${nx * 24}px, ${ny * 12}px, 0)`;
+      if (leavesLayer) {
+        leavesLayer.style.transform = `translate3d(${nx * 24}px, ${ny * 12}px, 0)`;
+      }
     });
 
     // Floating Quick-Contact Dock (Avatar Call Card + Bottom Channels Menu)
@@ -3577,106 +3536,6 @@
         }, id !== 's3Group1' ? 280 : 40);
       });
     });
-
-    // Custom editorial cursor engine (smooth spring/lerp, disabled on touch devices)
-    const cursorRoot = document.getElementById('cursorRoot');
-    const cDot = document.getElementById('cDot');
-    const cRing = document.getElementById('cRing');
-    const cStar = document.getElementById('cStar');
-    const cAura = document.getElementById('cAura');
-    const cPill = document.getElementById('cPill');
-    const cPillText = document.getElementById('cPillText');
-
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!isFinePointer) {
-      document.body.classList.remove('has-custom-cursor');
-    } else {
-      let mx = -200, my = -200;
-      let rx = -200, ry = -200;
-      let ax = -200, ay = -200;
-
-      function updateCursorContrast(x, y) {
-        const elAt = document.elementFromPoint(x, y);
-        const onLightEl = !!(elAt && (
-          elAt.closest('.hero__book-btn, .hero__statement-cta, .contact-dock__avatar-btn') ||
-          (elAt.closest('.contact-dock__card') && !elAt.closest('.contact-dock__card-cta'))
-        ));
-        const onDarkEl = !!(elAt && elAt.closest(
-          '.ap-mirror-card--accent, .s3-group--critical, .sec2__cta-btn, .s3-reveal-btn, .appeal__next-link:hover, .sec3-pdf-link:hover, .contact-dock__toggle, .contact-dock__label, .contact-dock__icon-box, .contact-dock__card-cta, .contact-dock__card-close'
-        ));
-        const onSageBg = !!(elAt && elAt.closest('.sec2') && !elAt.closest('.s3-reveal-sheet, .sec2__footer-bar'));
-        const onLight = onLightEl || !!(elAt && elAt.closest('.appeal, .sec2') && !onDarkEl && !onSageBg);
-        document.body.classList.toggle('is-on-light', onLight);
-        return onLight;
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        cursorRoot.classList.add('is-visible');
-        updateCursorContrast(e.clientX, e.clientY);
-      });
-
-      window.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
-        const onLight = updateCursorContrast(e.clientX, e.clientY);
-        document.body.classList.add('is-clicking');
-
-        const pulse = document.createElement('span');
-        pulse.className = 'c-click-pulse' + (onLight ? ' c-click-pulse--dark' : '');
-        pulse.style.setProperty('--cx', `${e.clientX}px`);
-        pulse.style.setProperty('--cy', `${e.clientY}px`);
-        cursorRoot.appendChild(pulse);
-        pulse.addEventListener('animationend', () => pulse.remove(), { once: true });
-      });
-
-      const releaseClick = () => document.body.classList.remove('is-clicking');
-      window.addEventListener('pointerup', releaseClick);
-      window.addEventListener('pointercancel', releaseClick);
-      window.addEventListener('blur', releaseClick);
-
-      window.addEventListener('pointerleave', () => {
-        cursorRoot.classList.remove('is-visible');
-        releaseClick();
-      });
-
-      const interactiveSel = 'a, button, label.s3-check-item, input[type="range"]';
-      document.addEventListener('pointerover', (e) => {
-        const target = e.target.closest(interactiveSel);
-        if (target) {
-          document.body.classList.add('is-hovering');
-          updateCursorContrast(e.clientX, e.clientY);
-          if (target.matches('.hero__book-btn, .hero__statement-cta, .hero__chat-link')) {
-            cPillText.textContent = 'НАПИСАТЬ ↗';
-          } else if (target.matches('.hero__nav-links a, .hero__brand')) {
-            cPillText.textContent = 'ПЕРЕЙТИ ↗';
-          } else {
-            cPillText.textContent = 'ВЫБРАТЬ';
-          }
-        }
-      });
-
-      document.addEventListener('pointerout', (e) => {
-        if (!e.relatedTarget || !e.relatedTarget.closest(interactiveSel)) {
-          document.body.classList.remove('is-hovering');
-        }
-      });
-
-      function animateCursor() {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
-        ax += (mx - ax) * 0.10;
-        ay += (my - ay) * 0.10;
-
-        cDot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-        cStar.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-        cRing.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-        cAura.style.transform = `translate3d(${ax}px, ${ay}px, 0)`;
-        cPill.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-        requestAnimationFrame(animateCursor);
-      }
-      requestAnimationFrame(animateCursor);
-    }
 
     const navDrawer = document.getElementById('navDrawer');
     document.getElementById('menuOpenBtn').addEventListener('click', () => {
