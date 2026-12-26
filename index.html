@@ -1659,10 +1659,10 @@
       color: #354c5c;
     }
 
-    /* Live Header Variant Switcher for Section 3 */
+    /* Live Switcher for Left Column of Section 3 Asymmetric Header */
     .s3-hsw-wrap {
       width: 92%;
-      margin: 0 auto clamp(26px, 3.6vh, 40px);
+      margin: 0 auto clamp(24px, 3.2vh, 36px);
       display: flex;
       justify-content: center;
     }
@@ -1705,12 +1705,6 @@
       color: #1f3c50;
     }
 
-    .s3-head-v { display: none; }
-    .sec2[data-s3-head="split-grid"] .s3-head-v--split-grid { display: block; }
-    .sec2[data-s3-head="editorial-wide"] .s3-head-v--editorial-wide { display: block; }
-    .sec2[data-s3-head="scale-band"] .s3-head-v--scale-band { display: block; }
-    .sec2[data-s3-head="staggered-type"] .s3-head-v--staggered-type { display: block; }
-
     .s3-accent {
       color: #f2e2cc;
     }
@@ -1731,51 +1725,145 @@
       color: #f2e2cc;
     }
 
-    /* ---- HEADER VARIANT 1: SWISS ASYMMETRY ALIGNED TO 40% VERTICAL LINE ---- */
+    /* Full-width edge-to-edge architectural top rule with 20/40/60/80 grid sparkles */
+    .s3h1-band {
+      position: relative;
+      width: 100%;
+      border-top: 1px solid rgba(247, 249, 250, 0.22);
+      padding-top: clamp(30px, 3.8vh, 44px);
+      margin-bottom: clamp(30px, 4.2vh, 46px);
+    }
+
+    .s3h1-band__star {
+      position: absolute;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      color: rgba(242, 226, 204, 0.72);
+      pointer-events: none;
+    }
+
+    .s3h1-band__star--20 { left: 20%; }
+    .s3h1-band__star--40 { left: 40%; }
+    .s3h1-band__star--60 { left: 60%; }
+    .s3h1-band__star--80 { left: 80%; }
+
+    /* ---- SWISS ASYMMETRY HEADER ALIGNED TO 40% VERTICAL LINE ---- */
     .s3h1 {
       width: 92%;
-      margin: 0 auto clamp(30px, 4.2vh, 46px);
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 39.13% 60.87%;
-      align-items: end;
-      border-top: 1px solid rgba(247, 249, 250, 0.22);
-      padding-top: clamp(26px, 3.2vh, 38px);
+      align-items: stretch;
     }
 
     .s3h1__left {
       position: relative;
-      padding-right: clamp(26px, 3vw, 44px);
-      border-right: 1px solid rgba(247, 249, 250, 0.18);
+      padding-right: clamp(28px, 3.2vw, 48px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-      min-height: 100%;
     }
 
-    .s3h1__stat {
+    .s3h1__left-v { display: none; height: 100%; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .sec2[data-s3-left="minimal"] .s3h1__left-v--minimal { display: flex; }
+    .sec2[data-s3-left="note-box"] .s3h1__left-v--note-box { display: flex; }
+    .sec2[data-s3-left="ledger"] .s3h1__left-v--ledger { display: flex; }
+
+    /* Option 1: Clean Minimal Kicker + Short Sand Rule */
+    .s3h1__kicker-clean {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #f2e2cc;
+    }
+
+    .s3h1__short-rule {
+      width: 34px;
+      height: 1px;
+      background: rgba(242, 226, 204, 0.55);
+      margin: 14px 0 12px;
+    }
+
+    .s3h1__meta-quiet {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(247, 249, 250, 0.72);
+    }
+
+    /* Option 2: Standalone Pill + Frosted Editorial Note Box */
+    .s3h1__note-box {
+      padding: 20px 22px;
+      border-radius: 4px;
+      background: rgba(20, 42, 32, 0.24);
+      border-left: 2px solid #f2e2cc;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      max-width: 450px;
+    }
+
+    .s3h1__note-box .s3h1__lead {
+      margin-bottom: 12px;
+    }
+
+    .s3h1__note-foot {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(242, 226, 204, 0.85);
+    }
+
+    /* Option 3: Quiet Swiss 2-Column Ledger */
+    .s3h1__ledger {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(247, 249, 250, 0.18);
+      border-bottom: 1px solid rgba(247, 249, 250, 0.18);
+      padding: 12px 0;
+      max-width: 420px;
+      margin-top: 14px;
+    }
+
+    .s3h1__ledger-cell {
       display: flex;
       align-items: baseline;
-      gap: 16px;
-      margin-top: 8px;
+      gap: 10px;
     }
 
-    .s3h1__num {
+    .s3h1__ledger-cell:first-child {
+      padding-right: 16px;
+      border-right: 1px solid rgba(247, 249, 250, 0.16);
+    }
+
+    .s3h1__ledger-cell:last-child {
+      padding-left: 16px;
+    }
+
+    .s3h1__ledger-num {
       font-family: var(--display-font);
       font-weight: 400;
-      font-size: clamp(3.4rem, 5.2vw, 5.4rem);
-      line-height: 0.85;
-      letter-spacing: 0.01em;
-      color: rgba(242, 226, 204, 0.92);
+      font-size: 1.85rem;
+      line-height: 1;
+      color: #f2e2cc;
     }
 
-    .s3h1__stat-label {
+    .s3h1__ledger-txt {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      line-height: 1.5;
+      font-size: 0.68rem;
+      line-height: 1.4;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(247, 249, 250, 0.8);
+      color: rgba(247, 249, 250, 0.78);
     }
 
     .s3h1__lead {
@@ -1789,6 +1877,7 @@
       padding-left: clamp(28px, 3.4vw, 48px);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 22px;
     }
 
@@ -1839,278 +1928,12 @@
       background: #23465d;
     }
 
-    /* ---- HEADER VARIANT 2: EDITORIAL MAGAZINE MASTHEAD + CALLOUT NOTE ---- */
-    .s3h2 {
-      width: 92%;
-      margin: 0 auto clamp(30px, 4.2vh, 46px);
-    }
-
-    .s3h2__topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 0 16px;
-      border-top: 1px solid rgba(247, 249, 250, 0.26);
-      border-bottom: 1px solid rgba(247, 249, 250, 0.18);
-      margin-bottom: clamp(24px, 3.2vh, 36px);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: #f2e2cc;
-    }
-
-    .s3h2__topbar a {
-      color: #f7f9fa;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(247, 249, 250, 0.4);
-      padding-bottom: 2px;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .s3h2__topbar a:hover {
-      color: #f2e2cc;
-      border-color: #f2e2cc;
-    }
-
-    .s3h2__grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: clamp(26px, 3.6vw, 56px);
-      align-items: end;
-    }
-
-    .s3h2__h2 {
-      font-family: var(--display-font);
-      font-weight: 400;
-      font-size: clamp(2.65rem, 4.5vw, 4.7rem);
-      line-height: 1.05;
-      letter-spacing: 0.022em;
-      color: #f9fbfc;
-      text-shadow: 0 2px 16px rgba(20, 40, 30, 0.16);
-      margin: 0;
-    }
-
-    .s3h2__note {
-      padding: 22px 26px;
-      border-radius: 4px;
-      background: rgba(20, 42, 32, 0.26);
-      border-left: 3px solid #f2e2cc;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .s3h2__note-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #f2e2cc;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .s3h2__note p {
-      font-size: 0.98rem;
-      line-height: 1.62;
-      color: rgba(247, 249, 250, 0.94);
-    }
-
-    /* ---- HEADER VARIANT 3: CINEMATIC WATERMARK + 5-LEVEL VISUAL ESCALATION SCALE ---- */
-    .s3h3 {
-      width: 92%;
-      margin: 0 auto clamp(30px, 4vh, 44px);
-      position: relative;
-      text-align: center;
-    }
-
-    .s3h3__watermark {
-      position: absolute;
-      left: 50%;
-      top: -12px;
-      transform: translateX(-50%);
-      font-family: var(--display-font);
-      font-weight: 400;
-      font-size: clamp(6rem, 11vw, 11.5rem);
-      line-height: 0.85;
-      letter-spacing: 0.06em;
-      color: rgba(247, 249, 250, 0.07);
-      pointer-events: none;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    .s3h3__content {
-      position: relative;
-      z-index: 2;
-      max-width: 1080px;
-      margin: 0 auto clamp(28px, 3.6vh, 40px);
-    }
-
-    .s3h3__h2 {
-      font-family: var(--display-font);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 4.4vw, 4.55rem);
-      line-height: 1.07;
-      letter-spacing: 0.025em;
-      color: #f9fbfc;
-      text-shadow: 0 2px 16px rgba(20, 40, 30, 0.16);
-      margin: 16px 0 16px;
-      text-wrap: balance;
-    }
-
-    .s3h3__lead {
-      font-size: 1.04rem;
-      line-height: 1.64;
-      color: rgba(247, 249, 250, 0.92);
-      max-width: 800px;
-      margin: 0 auto;
-      text-wrap: balance;
-    }
-
-    .s3h3__scale {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      text-align: left;
-    }
-
-    .s3h3__step {
-      padding: 15px 16px;
-      border-radius: 4px;
-      border: 1px solid rgba(247, 249, 250, 0.2);
-      background: rgba(252, 251, 248, 0.1);
-      color: #f7f9fa;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background 0.22s ease, transform 0.2s ease, border-color 0.22s ease;
-    }
-
-    .s3h3__step:hover {
-      background: rgba(252, 251, 248, 0.2);
-      border-color: #f2e2cc;
-      transform: translateY(-2px);
-    }
-
-    .s3h3__step--4 {
-      background: rgba(242, 226, 204, 0.18);
-      border-color: rgba(242, 226, 204, 0.36);
-    }
-
-    .s3h3__step--5 {
-      background: #315c78;
-      border-color: rgba(242, 226, 204, 0.46);
-    }
-
-    .s3h3__step--5:hover {
-      background: #254961;
-    }
-
-    .s3h3__step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #f2e2cc;
-    }
-
-    .s3h3__step-bar {
-      height: 2px;
-      width: 100%;
-      background: rgba(247, 249, 250, 0.18);
-      border-radius: 2px;
-      overflow: hidden;
-      margin: 2px 0;
-    }
-
-    .s3h3__step-bar span {
-      display: block;
-      height: 100%;
-      background: #f2e2cc;
-    }
-
-    .s3h3__step-name {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      line-height: 1.35;
-      color: #f9fbfc;
-    }
-
-    /* ---- HEADER VARIANT 4: STAGGERED HIGH-FASHION EDITORIAL TYPOGRAPHY ---- */
-    .s3h4 {
-      width: 92%;
-      margin: 0 auto clamp(34px, 4.5vh, 52px);
-    }
-
-    .s3h4__kicker-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .s3h4__line {
-      flex: 1;
-      height: 1px;
-      background: rgba(247, 249, 250, 0.22);
-    }
-
-    .s3h4__title-top {
-      font-family: var(--display-font);
-      font-weight: 400;
-      font-size: clamp(2.8rem, 5.1vw, 5.3rem);
-      line-height: 1.02;
-      letter-spacing: 0.022em;
-      color: #f9fbfc;
-      text-shadow: 0 2px 16px rgba(20, 40, 30, 0.16);
-      margin-bottom: 10px;
-    }
-
-    .s3h4__bottom {
-      display: grid;
-      grid-template-columns: 39.13% 60.87%;
-      align-items: start;
-    }
-
-    .s3h4__lead-wrap {
-      padding: 16px clamp(26px, 3vw, 44px) 0 0;
-    }
-
-    .s3h4__lead {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: rgba(247, 249, 250, 0.9);
-      max-width: 440px;
-    }
-
-    .s3h4__title-shift {
-      font-family: var(--display-font);
-      font-weight: 400;
-      font-size: clamp(2.8rem, 5.1vw, 5.3rem);
-      line-height: 1.03;
-      letter-spacing: 0.022em;
-      color: #f2e2cc;
-      text-shadow: 0 2px 16px rgba(20, 40, 30, 0.16);
-      padding-left: clamp(2px, 0.6vw, 10px);
-    }
-
     @media (max-width: 1080px) {
-      .s3-hsw-wrap, .s3h1, .s3h2, .s3h3, .s3h4 { width: calc(100% - 36px); }
-      .s3h1, .s3h2__grid, .s3h4__bottom { grid-template-columns: 1fr; gap: 22px; }
-      .s3h1__left { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(247, 249, 250, 0.18); padding-bottom: 20px; }
+      .s3-hsw-wrap, .s3h1 { width: calc(100% - 36px); }
+      .s3h1 { grid-template-columns: 1fr; gap: 24px; }
+      .s3h1__left { padding-right: 0; border-bottom: 1px solid rgba(247, 249, 250, 0.18); padding-bottom: 20px; }
       .s3h1__right { padding-left: 0; }
-      .s3h3__scale { grid-template-columns: 1fr; }
-      .s3h4__bottom { display: flex; flex-direction: column-reverse; }
-      .s3h4__lead-wrap { padding-right: 0; }
-      .s3h4__title-shift { padding-left: 0; }
+      .s3h1-band__star { display: none; }
     }
 
     .sec3-pdf-link {
@@ -3205,7 +3028,7 @@
   </section>
 
   <!-- ==================== SECTION 3: КАК РАСПОЗНАТЬ ПРИЗНАКИ (DEEP SAGE · WIDE PROGRESSIVE REVEAL) ==================== -->
-  <section class="sec2" id="signals" data-s3-head="split-grid">
+  <section class="sec2" id="signals" data-s3-left="minimal">
     <!-- Exact 5-column symmetrical vertical grid continuing from Hero & Section 2 -->
     <div class="sec2__grid" aria-hidden="true">
       <div class="sec2__grid-col"></div>
@@ -3215,37 +3038,74 @@
       <div class="sec2__grid-col"></div>
     </div>
 
-    <svg class="sec2__star sec2__star--1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-    <svg class="sec2__star sec2__star--2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
     <svg class="sec2__star sec2__star--3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
     <svg class="sec2__star sec2__star--4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
 
     <div class="sec2__inner">
-      <!-- Live Switcher for Section 3 Header Styling -->
+      <!-- Live Switcher for Left Column of Asymmetric Header -->
       <div class="s3-hsw-wrap">
-        <div class="s3-hsw" role="tablist" aria-label="Варіанти шапки 3-ї секції">
-          <button class="s3-hsw__btn is-active" data-set-s3head="split-grid" type="button">1 &middot; Асиметрія по&nbsp;лінії 40%</button>
-          <button class="s3-hsw__btn" data-set-s3head="editorial-wide" type="button">2 &middot; Журнальний розворот</button>
-          <button class="s3-hsw__btn" data-set-s3head="scale-band" type="button">3 &middot; Шкала 5&nbsp;рівнів</button>
-          <button class="s3-hsw__btn" data-set-s3head="staggered-type" type="button">4 &middot; Типографіка зі&nbsp;зсувом</button>
+        <div class="s3-hsw" role="tablist" aria-label="Варіанти лівої колонки шапки">
+          <button class="s3-hsw__btn is-active" data-set-s3left="minimal" type="button">1 &middot; Чистий мінімал</button>
+          <button class="s3-hsw__btn" data-set-s3left="note-box" type="button">2 &middot; Скляна виноска</button>
+          <button class="s3-hsw__btn" data-set-s3left="ledger" type="button">3 &middot; Швейцарський реєстр</button>
         </div>
       </div>
 
-      <!-- HEADER VARIANT 1: SWISS ASYMMETRY ALIGNED TO 40% LINE -->
-      <div class="s3-head-v s3-head-v--split-grid">
+      <!-- Full-Width Edge-to-Edge Top Rule + Swiss Asymmetric Header -->
+      <div class="s3h1-band">
+        <svg class="s3h1-band__star s3h1-band__star--20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
+        <svg class="s3h1-band__star s3h1-band__star--40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
+        <svg class="s3h1-band__star s3h1-band__star--60" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
+        <svg class="s3h1-band__star s3h1-band__star--80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
+
         <div class="s3h1">
           <div class="s3h1__left">
-            <div>
-              <span class="s3-kicker-pill">&#10022; Ориентир для&nbsp;родителей</span>
-              <div class="s3h1__stat">
-                <span class="s3h1__num">05</span>
-                <span class="s3h1__stat-label">групп сигналов &middot;<br />21&nbsp;признак в&nbsp;поведении</span>
+            <!-- Option 1: Clean Minimal -->
+            <div class="s3h1__left-v s3h1__left-v--minimal">
+              <div>
+                <div class="s3h1__kicker-clean">&#10022; Ориентир для&nbsp;родителей</div>
+                <div class="s3h1__short-rule" aria-hidden="true"></div>
+                <div class="s3h1__meta-quiet">5&nbsp;групп сигналов &middot; 21&nbsp;признак</div>
+              </div>
+              <p class="s3h1__lead">
+                Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
+              </p>
+            </div>
+
+            <!-- Option 2: Standalone Pill + Quiet Frosted Note -->
+            <div class="s3h1__left-v s3h1__left-v--note-box">
+              <div>
+                <span class="s3-kicker-pill">&#10022; Ориентир для&nbsp;родителей</span>
+              </div>
+              <div class="s3h1__note-box">
+                <p class="s3h1__lead">
+                  Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
+                </p>
+                <div class="s3h1__note-foot">5&nbsp;групп &middot; 21&nbsp;признак в&nbsp;поведении</div>
               </div>
             </div>
-            <p class="s3h1__lead">
-              Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
-            </p>
+
+            <!-- Option 3: Quiet Swiss 2-Column Ledger -->
+            <div class="s3h1__left-v s3h1__left-v--ledger">
+              <div>
+                <div class="s3h1__kicker-clean">&#10022; Ориентир для&nbsp;родителей</div>
+                <div class="s3h1__ledger">
+                  <div class="s3h1__ledger-cell">
+                    <span class="s3h1__ledger-num">05</span>
+                    <span class="s3h1__ledger-txt">групп<br />сигналов</span>
+                  </div>
+                  <div class="s3h1__ledger-cell">
+                    <span class="s3h1__ledger-num">21</span>
+                    <span class="s3h1__ledger-txt">признак<br />в&nbsp;поведении</span>
+                  </div>
+                </div>
+              </div>
+              <p class="s3h1__lead">
+                Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
+              </p>
+            </div>
           </div>
+
           <div class="s3h1__right">
             <h2 class="s3h1__h2">
               Как распознать признаки <span class="s3-accent">суицидальных мыслей</span> у&nbsp;своего ребёнка?
@@ -3257,90 +3117,6 @@
               <button class="s3h1__chip" data-jump-group="s3Group4" type="button">04&nbsp;Прощание</button>
               <button class="s3h1__chip s3h1__chip--urgent" data-jump-group="s3Group5" type="button">05&nbsp;Прямые сигналы</button>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- HEADER VARIANT 2: EDITORIAL MAGAZINE MASTHEAD + CALLOUT NOTE -->
-      <div class="s3-head-v s3-head-v--editorial-wide">
-        <div class="s3h2">
-          <div class="s3h2__topbar">
-            <span>&#10022; Ориентир для&nbsp;родителей</span>
-            <span>05&nbsp;групп &middot; 21&nbsp;признак</span>
-            <a href="https://drive.google.com/file/d/14dfiElFMV_zg2EMzb56EwKuDFAtAKHPU/view?usp=drive_link" target="_blank" rel="noopener">Полный PDF (стр.&nbsp;18&ndash;19) &#8599;</a>
-          </div>
-          <div class="s3h2__grid">
-            <h2 class="s3h2__h2">
-              Как распознать признаки суицидальных мыслей <span class="s3-accent">у&nbsp;своего ребёнка?</span>
-            </h2>
-            <aside class="s3h2__note">
-              <span class="s3h2__note-tag">&#10022; На&nbsp;что смотреть в&nbsp;первую очередь</span>
-              <p>
-                Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </div>
-
-      <!-- HEADER VARIANT 3: CINEMATIC WATERMARK + 5-LEVEL ESCALATION SCALE -->
-      <div class="s3-head-v s3-head-v--scale-band">
-        <div class="s3h3">
-          <div class="s3h3__watermark" aria-hidden="true">01 &mdash; 05</div>
-          <div class="s3h3__content">
-            <span class="s3-kicker-pill">&#10022; Ориентир для&nbsp;родителей &middot; 5&nbsp;групп признаков</span>
-            <h2 class="s3h3__h2">
-              Как распознать признаки <span class="s3-accent">суицидальных мыслей</span> у&nbsp;своего ребёнка?
-            </h2>
-            <p class="s3h3__lead">
-              Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
-            </p>
-          </div>
-          <div class="s3h3__scale" aria-label="Шкала 5 групп признаков">
-            <button class="s3h3__step" data-jump-group="s3Group1" type="button">
-              <span class="s3h3__step-top"><span>01</span><span>5&nbsp;пунктов</span></span>
-              <span class="s3h3__step-bar"><span style="width:24%;"></span></span>
-              <span class="s3h3__step-name">Привычки и&nbsp;учёба</span>
-            </button>
-            <button class="s3h3__step" data-jump-group="s3Group2" type="button">
-              <span class="s3h3__step-top"><span>02</span><span>4&nbsp;пункта</span></span>
-              <span class="s3h3__step-bar"><span style="width:42%;"></span></span>
-              <span class="s3h3__step-name">Настроение и&nbsp;общение</span>
-            </button>
-            <button class="s3h3__step" data-jump-group="s3Group3" type="button">
-              <span class="s3h3__step-top"><span>03</span><span>7&nbsp;пунктов</span></span>
-              <span class="s3h3__step-bar"><span style="width:62%;"></span></span>
-              <span class="s3h3__step-name">Риски, творчество и&nbsp;соцсети</span>
-            </button>
-            <button class="s3h3__step s3h3__step--4" data-jump-group="s3Group4" type="button">
-              <span class="s3h3__step-top"><span>04</span><span>важно</span></span>
-              <span class="s3h3__step-bar"><span style="width:82%;"></span></span>
-              <span class="s3h3__step-name">Необычное прощание</span>
-            </button>
-            <button class="s3h3__step s3h3__step--5" data-jump-group="s3Group5" type="button">
-              <span class="s3h3__step-top"><span>05</span><span>критично</span></span>
-              <span class="s3h3__step-bar"><span style="width:100%;"></span></span>
-              <span class="s3h3__step-name">Прямые сигналы</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- HEADER VARIANT 4: STAGGERED HIGH-FASHION EDITORIAL TYPOGRAPHY -->
-      <div class="s3-head-v s3-head-v--staggered-type">
-        <div class="s3h4">
-          <div class="s3h4__kicker-row">
-            <span class="s3-kicker-pill">&#10022; Ориентир для&nbsp;родителей &middot; 5&nbsp;групп признаков</span>
-            <span class="s3h4__line" aria-hidden="true"></span>
-          </div>
-          <h2 class="s3h4__title-top">Как распознать признаки</h2>
-          <div class="s3h4__bottom">
-            <div class="s3h4__lead-wrap">
-              <p class="s3h4__lead">
-                Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
-              </p>
-            </div>
-            <div class="s3h4__title-shift" aria-hidden="true">суицидальных мыслей у&nbsp;своего ребёнка?</div>
           </div>
         </div>
       </div>
@@ -3930,13 +3706,13 @@
       });
     }
 
-    document.querySelectorAll('[data-set-s3head]').forEach((btn) => {
+    document.querySelectorAll('[data-set-s3left]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const val = btn.dataset.setS3head;
-        document.querySelectorAll('[data-set-s3head]').forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.setS3head === val);
+        const val = btn.dataset.setS3left;
+        document.querySelectorAll('[data-set-s3left]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.setS3left === val);
         });
-        if (sec3El) sec3El.dataset.s3Head = val;
+        if (sec3El) sec3El.dataset.s3Left = val;
         if (lenis) setTimeout(() => lenis.resize(), 80);
       });
     });
