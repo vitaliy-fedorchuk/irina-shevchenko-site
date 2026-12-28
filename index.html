@@ -1964,7 +1964,7 @@
       border-bottom: 1px solid rgba(49, 92, 120, 0.12);
     }
 
-    .s3-group:last-child { border-bottom: none; }
+    #s3Group9 { border-bottom: none; }
 
     .s3-group--warm {
       background: rgba(143, 169, 155, 0.22);
@@ -2071,42 +2071,126 @@
     .s3-group--critical .s3-list li { color: rgba(247, 249, 250, 0.94); }
     .s3-group--critical .s3-list li::before { color: #e5d6c3; }
 
-    /* Translucent peek preview of Group 02 when collapsed */
-    .s3-reveal-peek {
-      position: relative;
-      max-height: 7.125rem;
-      overflow: hidden;
-      background: rgba(242, 246, 243, 0.82);
-      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    /* Nested sub-points inside PDF items (e.g., self-harm psychological reasons) */
+    .s3-sublist {
+      list-style: none;
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
     }
 
-    .s3-reveal-peek::after {
+    .s3-sublist li {
+      padding-left: 1.15rem;
+      font-size: 0.94rem;
+      line-height: 1.56;
+      color: #3a5263;
+    }
+
+    .s3-sublist li::before {
+      content: "—";
+      top: 0;
+      font-size: 0.86rem;
+      color: #5e8170;
+    }
+
+    /* Architectural divider separating parent summary (01–05) and full PDF clinical checklist (06–09) */
+    .s3-pdf-divider {
+      display: grid;
+      grid-template-columns: 39.13% 60.87%;
+      background: rgba(49, 92, 120, 0.08);
+      border-bottom: 1px solid rgba(49, 92, 120, 0.14);
+    }
+
+    .s3-pdf-divider__left {
+      padding: 1.25rem 2.5rem;
+      border-right: 1px solid rgba(49, 92, 120, 0.11);
+      display: flex;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #264a63;
+    }
+
+    .s3-pdf-divider__right {
+      padding: 1.25rem 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #355061;
+    }
+
+    .s3-pdf-note {
+      display: grid;
+      grid-template-columns: 39.13% 60.87%;
+      background: rgba(49, 92, 120, 0.06);
+      border-top: 1px solid rgba(49, 92, 120, 0.12);
+    }
+
+    .s3-pdf-note__left {
+      padding: 1.5rem 2.5rem;
+      border-right: 1px solid rgba(49, 92, 120, 0.11);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #264a63;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .s3-pdf-note__right {
+      padding: 1.5rem 2.75rem;
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: #2a4152;
+    }
+
+    /* Step-by-step progressive reveal chunks (open / peek / hidden) */
+    .s3-chunk {
+      position: relative;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .s3-chunk::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(242, 246, 243, 0.14) 0%, rgba(236, 242, 238, 0.96) 84%);
+      background: linear-gradient(180deg, rgba(252, 251, 248, 0.1) 0%, rgba(236, 242, 238, 0.97) 84%);
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 3;
     }
 
-    .s3-reveal-sheet.is-expanded .s3-reveal-peek {
+    .s3-chunk[data-state="hidden"] {
       max-height: 0;
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Hidden extra groups 02-05 container */
-    .s3-reveal-more {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .s3-chunk[data-state="peek"] {
+      max-height: 7.75rem;
+      opacity: 1;
+      pointer-events: none;
+      user-select: none;
     }
 
-    .s3-reveal-sheet.is-expanded .s3-reveal-more {
-      grid-template-rows: 1fr;
+    .s3-chunk[data-state="peek"]::after {
+      opacity: 1;
     }
 
-    .s3-reveal-more__inner {
-      overflow: hidden;
+    .s3-chunk[data-state="open"] {
+      opacity: 1;
     }
 
     /* Action Bar at bottom of reveal sheet */
@@ -2119,6 +2203,13 @@
       padding: 1.375rem 2.5rem;
       background: rgba(236, 242, 238, 0.94);
       border-top: 1px solid rgba(49, 92, 120, 0.12);
+    }
+
+    .s3-reveal-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
     }
 
     .s3-reveal-btn {
@@ -2145,14 +2236,54 @@
       transform: translateY(-1px);
     }
 
+    .s3-reveal-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.812rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(49, 92, 120, 0.26);
+      background: rgba(255, 255, 255, 0.62);
+      color: #264a63;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .s3-reveal-ghost:hover {
+      background: rgba(49, 92, 120, 0.1);
+      border-color: rgba(49, 92, 120, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .s3-reveal-ghost[hidden] {
+      display: none;
+    }
+
+    .s3-reveal-progress {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #466579;
+    }
+
     @media (max-width: 991px) {
       .sec3-head,
       .s3-reveal-sheet,
       .sec2__footer-bar { width: calc(100% - 36px); }
       .sec2__footer-bar,
-      .s3-group { grid-template-columns: 1fr; }
+      .s3-group,
+      .s3-pdf-divider,
+      .s3-pdf-note { grid-template-columns: 1fr; }
       .sec2__emergency,
-      .s3-group__aside {
+      .s3-group__aside,
+      .s3-pdf-divider__left,
+      .s3-pdf-note__left {
         border-right: none;
         border-bottom: 1px solid rgba(49, 92, 120, 0.12);
       }
@@ -2915,7 +3046,7 @@
               <p class="s3h1__lead">
                 Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
               </p>
-              <div class="s3h1__note-foot">5&nbsp;групп &middot; 21&nbsp;признак в&nbsp;поведении</div>
+              <div class="s3h1__note-foot">9&nbsp;групп &middot; 54&nbsp;признака и&nbsp;фактора риска</div>
             </div>
           </div>
 
@@ -2929,39 +3060,46 @@
               <button class="s3h1__chip" data-jump-group="s3Group3" type="button">03&nbsp;Риски и&nbsp;соцсети</button>
               <button class="s3h1__chip" data-jump-group="s3Group4" type="button">04&nbsp;Прощание</button>
               <button class="s3h1__chip s3h1__chip--urgent" data-jump-group="s3Group5" type="button">05&nbsp;Прямые сигналы</button>
+              <button class="s3h1__chip" data-jump-group="s3Group6" type="button">06&nbsp;Поведение (PDF)</button>
+              <button class="s3h1__chip" data-jump-group="s3Group7" type="button">07&nbsp;Ситуации в&nbsp;жизни</button>
+              <button class="s3h1__chip" data-jump-group="s3Group8" type="button">08&nbsp;Симптомы депрессии</button>
+              <button class="s3h1__chip" data-jump-group="s3Group9" type="button">09&nbsp;Самоповреждение</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Wide Progressive-Reveal Sheet (92% width matching Section 2, internal divider aligned to 40% line) -->
+      <!-- Wide Progressive-Reveal Sheet (92% width matching Section 2, step-by-step chunks 1–5) -->
       <div class="s3-reveal-sheet" id="s3RevealSheet">
-        <!-- Group 01: Always visible first -->
-        <div class="s3-group" id="s3Group1">
-          <div class="s3-group__aside">
-            <div class="s3-group__meta">
-              <span class="s3-group__num">01 / 05</span>
-              <span class="s3-group__badge">5&nbsp;признаков</span>
+        <!-- CHUNK 1 (Always visible first): Group 01 -->
+        <div class="s3-chunk" data-chunk="1" data-state="open">
+          <div class="s3-group" id="s3Group1">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">01 / 09</span>
+                <span class="s3-group__badge">5&nbsp;признаков</span>
+              </div>
+              <h3 class="s3-group__title">Изменения привычек и&nbsp;учёбы</h3>
             </div>
-            <h3 class="s3-group__title">Изменения привычек и&nbsp;учёбы</h3>
-          </div>
-          <div class="s3-group__body">
-            <ul class="s3-list">
-              <li>Теряет интерес к&nbsp;увлечениям, спорту и&nbsp;развлечениям.</li>
-              <li>Питается нерегулярно, теряет аппетит или вес либо начинает есть заметно больше.</li>
-              <li>Страдает от&nbsp;бессонницы, просыпается слишком рано или встаёт позже обычного.</li>
-              <li>Резко меняет привычки ухода за&nbsp;собой.</li>
-              <li>Начинает заметно хуже учиться.</li>
-            </ul>
+            <div class="s3-group__body">
+              <ul class="s3-list">
+                <li>Теряет интерес к&nbsp;увлечениям, спорту и&nbsp;развлечениям.</li>
+                <li>Питается нерегулярно, теряет аппетит или вес либо начинает есть заметно больше.</li>
+                <li>Страдает от&nbsp;бессонницы, просыпается слишком рано или встаёт позже обычного.</li>
+                <li>Резко меняет привычки ухода за&nbsp;собой.</li>
+                <li>Начинает заметно хуже учиться.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <!-- Soft faded peek of Group 02 while collapsed -->
-        <div class="s3-reveal-peek" aria-hidden="true">
-          <div class="s3-group" style="border-bottom:none;">
+        <!-- CHUNK 2 (Peek on step 1 → Open on step 2+): Groups 02–03 -->
+        <div class="s3-chunk" data-chunk="2" data-state="peek">
+          <!-- Group 02 -->
+          <div class="s3-group" id="s3Group2">
             <div class="s3-group__aside">
               <div class="s3-group__meta">
-                <span class="s3-group__num">02 / 05</span>
+                <span class="s3-group__num">02 / 09</span>
                 <span class="s3-group__badge">4&nbsp;признака</span>
               </div>
               <h3 class="s3-group__title">Изменения настроения и&nbsp;общения</h3>
@@ -2970,99 +3108,209 @@
               <ul class="s3-list">
                 <li>Стремится к&nbsp;уединению, отдаляется от&nbsp;других, выглядит подавленным.</li>
                 <li>Становится возбуждённым, чрезмерно активным, нетерпеливым или озлобленным.</li>
+                <li>Резко меняет привычное поведение или манеру общения.</li>
+                <li>Чрезмерно требователен к&nbsp;себе и&nbsp;сильно боится неудачи.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 03 -->
+          <div class="s3-group" id="s3Group3">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">03 / 09</span>
+                <span class="s3-group__badge">7&nbsp;признаков</span>
+              </div>
+              <h3 class="s3-group__title">Рискованные поступки, творчество и&nbsp;соцсети</h3>
+            </div>
+            <div class="s3-group__body">
+              <ul class="s3-list">
+                <li>Стремится к&nbsp;рискованным действиям.</li>
+                <li>Часто получает травмы.</li>
+                <li>Нанесение себе физического вреда: порезы, проколы и&nbsp;т.&nbsp;д. (признаки несуицидального самоповреждающего поведения).</li>
+                <li>Употребляет алкоголь или наркотики.</li>
+                <li>Проявляет интерес к&nbsp;литературе или музыке на&nbsp;тему смерти.</li>
+                <li>Обращается к&nbsp;теме смерти в&nbsp;собственном творчестве.</li>
+                <li>Меняет нейтральный или позитивный ник либо аватар на&nbsp;негативный.</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Expandable Groups 02–05 -->
-        <div class="s3-reveal-more" id="s3RevealMore">
-          <div class="s3-reveal-more__inner">
-            <!-- Group 02 -->
-            <div class="s3-group" id="s3Group2">
-              <div class="s3-group__aside">
-                <div class="s3-group__meta">
-                  <span class="s3-group__num">02 / 05</span>
-                  <span class="s3-group__badge">4&nbsp;признака</span>
-                </div>
-                <h3 class="s3-group__title">Изменения настроения и&nbsp;общения</h3>
+        <!-- CHUNK 3 (Peek on step 2 → Open on step 3+): Groups 04–05 -->
+        <div class="s3-chunk" data-chunk="3" data-state="hidden">
+          <!-- Group 04 -->
+          <div class="s3-group s3-group--warm" id="s3Group4">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">04 / 09</span>
+                <span class="s3-group__badge">особое внимание</span>
               </div>
-              <div class="s3-group__body">
-                <ul class="s3-list">
-                  <li>Стремится к&nbsp;уединению, отдаляется от&nbsp;других, выглядит подавленным.</li>
-                  <li>Становится возбуждённым, чрезмерно активным, нетерпеливым или озлобленным.</li>
-                  <li>Резко меняет привычное поведение или манеру общения.</li>
-                  <li>Чрезмерно требователен к&nbsp;себе и&nbsp;сильно боится неудачи.</li>
-                </ul>
-              </div>
+              <h3 class="s3-group__title">Необычное прощание</h3>
             </div>
-
-            <!-- Group 03 -->
-            <div class="s3-group" id="s3Group3">
-              <div class="s3-group__aside">
-                <div class="s3-group__meta">
-                  <span class="s3-group__num">03 / 05</span>
-                  <span class="s3-group__badge">7&nbsp;признаков</span>
-                </div>
-                <h3 class="s3-group__title">Рискованные поступки, творчество и&nbsp;соцсети</h3>
-              </div>
-              <div class="s3-group__body">
-                <ul class="s3-list">
-                  <li>Стремится к&nbsp;рискованным действиям.</li>
-                  <li>Часто получает травмы.</li>
-                  <li>Нанесение себе физического вреда: порезы, проколы и&nbsp;т.&nbsp;д. (признаки несуицидального самоповреждающего поведения).</li>
-                  <li>Употребляет алкоголь или наркотики.</li>
-                  <li>Проявляет интерес к&nbsp;литературе или музыке на&nbsp;тему смерти.</li>
-                  <li>Обращается к&nbsp;теме смерти в&nbsp;собственном творчестве.</li>
-                  <li>Меняет нейтральный или позитивный ник либо аватар на&nbsp;негативный.</li>
-                </ul>
-              </div>
+            <div class="s3-group__body">
+              <ul class="s3-list s3-list--single">
+                <li>Ребёнок необычно прощается с&nbsp;близкими, раздаёт личные вещи или старается привести дела в&nbsp;порядок, будто готовится уйти.</li>
+              </ul>
             </div>
+          </div>
 
-            <!-- Group 04 -->
-            <div class="s3-group s3-group--warm" id="s3Group4">
-              <div class="s3-group__aside">
-                <div class="s3-group__meta">
-                  <span class="s3-group__num">04 / 05</span>
-                  <span class="s3-group__badge">особое внимание</span>
-                </div>
-                <h3 class="s3-group__title">Необычное прощание</h3>
+          <!-- Group 05 -->
+          <div class="s3-group s3-group--critical" id="s3Group5">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">05 / 09</span>
+                <span class="s3-group__badge">критично &middot; 4&nbsp;сигнала</span>
               </div>
-              <div class="s3-group__body">
-                <ul class="s3-list s3-list--single">
-                  <li>Ребёнок необычно прощается с&nbsp;близкими, раздаёт личные вещи или старается привести дела в&nbsp;порядок, будто готовится уйти.</li>
-                </ul>
-              </div>
+              <h3 class="s3-group__title">Прямые сигналы</h3>
             </div>
-
-            <!-- Group 05 -->
-            <div class="s3-group s3-group--critical" id="s3Group5">
-              <div class="s3-group__aside">
-                <div class="s3-group__meta">
-                  <span class="s3-group__num">05 / 05</span>
-                  <span class="s3-group__badge">критично &middot; 4&nbsp;сигнала</span>
-                </div>
-                <h3 class="s3-group__title">Прямые сигналы</h3>
-              </div>
-              <div class="s3-group__body">
-                <ul class="s3-list">
-                  <li>Прямые или косвенные высказывания о&nbsp;суициде&nbsp;&mdash; &laquo;жизнь надоела&raquo;, &laquo;скорее&nbsp;бы всё закончилось&raquo;, &laquo;вам без&nbsp;меня будет лучше&raquo;.</li>
-                  <li>Прямой или косвенный интерес к&nbsp;способам покончить с&nbsp;собой.</li>
-                  <li>Участие в&nbsp;интернет-сообществах, склоняющих к&nbsp;суициду.</li>
-                  <li>Суицидальная попытка в&nbsp;прошлом.</li>
-                </ul>
-              </div>
+            <div class="s3-group__body">
+              <ul class="s3-list">
+                <li>Прямые или косвенные высказывания о&nbsp;суициде&nbsp;&mdash; &laquo;жизнь надоела&raquo;, &laquo;скорее&nbsp;бы всё закончилось&raquo;, &laquo;вам без&nbsp;меня будет лучше&raquo;.</li>
+                <li>Прямой или косвенный интерес к&nbsp;способам покончить с&nbsp;собой.</li>
+                <li>Участие в&nbsp;интернет-сообществах, склоняющих к&nbsp;суициду.</li>
+                <li>Суицидальная попытка в&nbsp;прошлом.</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <!-- Progressive Disclosure Button + Full PDF Link -->
+        <!-- CHUNK 4 (Peek on step 3 → Open on step 4+): Full PDF Checklist Part 1 (Groups 06–07) -->
+        <div class="s3-chunk" data-chunk="4" data-state="hidden">
+          <div class="s3-pdf-divider">
+            <div class="s3-pdf-divider__left">&#10022; Полный перечень &middot; стр.&nbsp;18&ndash;19</div>
+            <div class="s3-pdf-divider__right">
+              <span>Методические рекомендации Минздрава России (ФГБУ &laquo;НМИЦ&nbsp;ПН им.&nbsp;В.&nbsp;М.&nbsp;Бехтерева&raquo;, 2025)</span>
+              <span><strong>4&nbsp;сферы &middot; 33&nbsp;фактора риска</strong></span>
+            </div>
+          </div>
+
+          <!-- Group 06 (PDF Page 18: Особенности поведения обучающегося) -->
+          <div class="s3-group" id="s3Group6">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">06 / 09</span>
+                <span class="s3-group__badge">7&nbsp;факторов &middot; PDF стр.&nbsp;18</span>
+              </div>
+              <h3 class="s3-group__title">Особенности поведения обучающегося</h3>
+            </div>
+            <div class="s3-group__body">
+              <ul class="s3-list">
+                <li>Устойчивое в&nbsp;течение 2&#8209;х и&nbsp;более недель снижение настроения с&nbsp;преобладанием переживаний безнадёжности, одиночества, безысходности.</li>
+                <li>Резкое снижение успеваемости, проявление безразличия к&nbsp;учёбе и&nbsp;оценкам.</li>
+                <li>Любые резкие изменения в&nbsp;привычном поведении (например, стал неряшливым, не&nbsp;хочет разговаривать с&nbsp;друзьями, потерял интерес к&nbsp;тому, чем раньше любил заниматься, пропускает занятия; стал более импульсивным, эмоциональным или замкнутым).</li>
+                <li>Прямые или косвенные заявления о&nbsp;желании умереть, убить себя, нежелании продолжать жизнь (даже если педагогу кажется, что эти заявления носят демонстративно-шантажный характер).</li>
+                <li>Рискованное, самоповреждающее поведение; агрессивное поведение (вербальное, физическое) по&nbsp;отношению к&nbsp;окружающим.</li>
+                <li>Сведения о&nbsp;включённости ребёнка в&nbsp;асоциальные / деструктивные группы, ночное общение в&nbsp;социальных сетях.</li>
+                <li>Факты ухода из&nbsp;дома.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 07 (PDF Page 18: Ситуации в жизни обучающегося) -->
+          <div class="s3-group" id="s3Group7">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">07 / 09</span>
+                <span class="s3-group__badge">10&nbsp;факторов &middot; PDF стр.&nbsp;18</span>
+              </div>
+              <h3 class="s3-group__title">Ситуации в&nbsp;жизни обучающегося</h3>
+            </div>
+            <div class="s3-group__body">
+              <ul class="s3-list">
+                <li>Любая ситуация, субъективно переживаемая ребёнком как обидная, оскорбительная, несправедливая, глубоко ранящая (при этом объективная оценка ситуации взрослым может сильно отличаться от&nbsp;мнения обучающегося).</li>
+                <li>Отвержение сверстниками, травля (в&nbsp;том числе в&nbsp;социальных сетях).</li>
+                <li>Несчастная любовь или разрыв романтических отношений.</li>
+                <li>Объективно тяжёлая жизненная ситуация (потеря близкого человека, резкое общественное отвержение, тяжёлое заболевание).</li>
+                <li>Случаи суицида (попытки) в&nbsp;ближайшем окружении, а&nbsp;также среди значимых взрослых или сверстников.</li>
+                <li>Нестабильная семейная ситуация (развод родителей, конфликты, предпочтение родителями одного ребёнка по&nbsp;отношению к&nbsp;другому, жестокое обращение в&nbsp;семье, психически больные родственники).</li>
+                <li>Личная неудача обучающегося на&nbsp;фоне высокой значимости и&nbsp;ценности социального успеха.</li>
+                <li>Ссора или острый конфликт со&nbsp;значимым взрослым или сверстником.</li>
+                <li>Резкое изменение социального окружения или уклада жизни (например, в&nbsp;результате смены места жительства).</li>
+                <li>Наличие ситуаций, связанных с&nbsp;совершением противоправных посягательств в&nbsp;отношении несовершеннолетних, в&nbsp;том числе против половой неприкосновенности.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHUNK 5 (Peek on step 4 → Open on step 5): Full PDF Checklist Part 2 (Groups 08–09 + Note) -->
+        <div class="s3-chunk" data-chunk="5" data-state="hidden">
+          <!-- Group 08 (PDF Pages 18–19: Наличие симптомов депрессии) -->
+          <div class="s3-group" id="s3Group8">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">08 / 09</span>
+                <span class="s3-group__badge">11&nbsp;симптомов &middot; PDF стр.&nbsp;18&ndash;19</span>
+              </div>
+              <h3 class="s3-group__title">Наличие симптомов депрессии</h3>
+            </div>
+            <div class="s3-group__body">
+              <ul class="s3-list">
+                <li>Устойчивое снижение настроения, переживания своей ненужности (бремени для&nbsp;близких людей), одиночества, чувства неполноценности, бесполезности, потеря самоуважения, низкая самооценка и&nbsp;чувство вины.</li>
+                <li>Переживания, описываемые как &laquo;невыносимая психическая (душевная) боль&raquo;, как физическое ощущение &laquo;мучительного чувства дискомфорта в&nbsp;груди&raquo;, часто сопровождаемые отсутствием чувств к&nbsp;близким людям.</li>
+                <li>Вялость, хроническая усталость, безнадёжность и&nbsp;беспомощность.</li>
+                <li>Снижение интересов к&nbsp;деятельности или снижение удовольствия от&nbsp;деятельности, которая раньше обучающемуся нравилась.</li>
+                <li>Поглощённость темой смерти.</li>
+                <li>Социальная изоляция и&nbsp;сложности во&nbsp;взаимоотношениях.</li>
+                <li>Резкое снижение успеваемости, прогулы уроков / занятий в&nbsp;образовательной организации.</li>
+                <li>Деструктивное (разрушительное, отклоняющееся) поведение.</li>
+                <li>Повышенная чувствительность к&nbsp;неудачам или неадекватная реакция на&nbsp;похвалы и&nbsp;награды.</li>
+                <li>Повышенная раздражительность, гневливость (зачастую из&#8209;за мелочей), враждебность или выраженная тревога.</li>
+                <li>Жалобы на&nbsp;физическую боль, например, боль в&nbsp;желудке или головную боль, жалобы на&nbsp;значительные изменения сна и&nbsp;аппетита (бессонница или сонливость, потеря аппетита или неконтролируемое обжорство).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 09 (PDF Page 19: Признаки несуицидального самоповреждающего поведения) -->
+          <div class="s3-group s3-group--warm" id="s3Group9">
+            <div class="s3-group__aside">
+              <div class="s3-group__meta">
+                <span class="s3-group__num">09 / 09</span>
+                <span class="s3-group__badge">5&nbsp;признаков &middot; PDF стр.&nbsp;19</span>
+              </div>
+              <h3 class="s3-group__title">Признаки несуицидального самоповреждающего поведения</h3>
+            </div>
+            <div class="s3-group__body">
+              <ul class="s3-list s3-list--single">
+                <li>Частота самоповреждений&nbsp;&mdash; не&nbsp;менее 5&nbsp;раз за&nbsp;последний год.</li>
+                <li>
+                  Наличие психологических целей и&nbsp;причин, связанных с&nbsp;намерениями совершить самоповреждения:
+                  <ul class="s3-sublist">
+                    <li>получение облегчения от&nbsp;негативных чувств или мыслей, таких как напряжение, тревога и&nbsp;самоупрёки;</li>
+                    <li>снятие внутреннего напряжения, вызванного межличностными проблемами;</li>
+                    <li>вызывание (индуцирование) у&nbsp;себя положительных эмоций на&nbsp;фоне телесной боли;</li>
+                    <li>в&nbsp;некоторых случаях травма воспринимается как заслуженное самонаказание.</li>
+                  </ul>
+                </li>
+                <li>Негативные чувства и&nbsp;мысли, устойчивость мыслей о&nbsp;самоповреждении.</li>
+                <li>Трудности межличностного общения.</li>
+                <li>Травма чаще всего наносится острым предметом; общие области травмы включают переднюю область бёдер и&nbsp;тыльную сторону предплечья.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Official PDF Footer Note (Page 19) -->
+          <div class="s3-pdf-note">
+            <div class="s3-pdf-note__left">&#9888; Важно &middot; стр.&nbsp;19</div>
+            <div class="s3-pdf-note__right">
+              При выявлении вышеописанных признаков необходимо <strong>учитывать их в&nbsp;сочетании</strong> для&nbsp;направления ребёнка к&nbsp;педагогу-психологу (психологу в&nbsp;сфере образования) или медицинскому психологу, который, при необходимости, осуществит дальнейшую маршрутизацию.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Progressive Disclosure Action Bar + Original PDF Source -->
         <div class="s3-reveal-actions">
-          <button class="s3-reveal-btn" id="s3RevealToggle" type="button" aria-expanded="false">
-            Показать ещё 4&nbsp;группы признаков (16&nbsp;пунктов) &darr;
-          </button>
+          <div class="s3-reveal-controls">
+            <button class="s3-reveal-btn" id="s3RevealToggle" type="button" aria-expanded="false">
+              Показать ещё &middot; 2&nbsp;группы (02&ndash;03) &darr;
+            </button>
+            <button class="s3-reveal-ghost" id="s3RevealCollapse" type="button" hidden>
+              Свернуть &uarr;
+            </button>
+            <span class="s3-reveal-progress" id="s3RevealProgress">Показано 1&nbsp;из&nbsp;9&nbsp;групп</span>
+          </div>
           <a class="sec3-pdf-link" href="https://drive.google.com/file/d/14dfiElFMV_zg2EMzb56EwKuDFAtAKHPU/view?usp=drive_link" target="_blank" rel="noopener">
-            Полный перечень тут (стр.&nbsp;18&ndash;19) &#8599;
+            Оригинал PDF (стр.&nbsp;18&ndash;19) &#8599;
           </a>
         </div>
       </div>
@@ -3498,31 +3746,131 @@
       }
     });
 
-    // Section 3 (Warning signs) — Progressive Reveal & Quick-Jump
+    // Section 3 (Warning signs + Full PDF pages 18-19) — Step-by-Step Progressive Reveal & Quick-Jump
     const s3RevealSheet = document.getElementById('s3RevealSheet');
     const s3RevealToggle = document.getElementById('s3RevealToggle');
+    const s3RevealCollapse = document.getElementById('s3RevealCollapse');
+    const s3RevealProgress = document.getElementById('s3RevealProgress');
+    const s3Chunks = s3RevealSheet ? Array.from(s3RevealSheet.querySelectorAll('.s3-chunk')) : [];
+    const s3TotalSteps = s3Chunks.length; // 5 chunks -> 9 groups total
+    let s3Step = 1;
 
-    function setRevealExpanded(expanded) {
+    const s3StepMeta = {
+      1: {
+        btn: 'Показать ещё &middot; 2&nbsp;группы (02&ndash;03) &darr;',
+        progress: 'Показано 1&nbsp;из&nbsp;9&nbsp;групп',
+      },
+      2: {
+        btn: 'Показать ещё &middot; прощание и&nbsp;прямые сигналы (04&ndash;05) &darr;',
+        progress: 'Показано 3&nbsp;из&nbsp;9&nbsp;групп',
+      },
+      3: {
+        btn: 'Показать ещё &middot; полный перечень из&nbsp;PDF (06&ndash;07) &darr;',
+        progress: 'Показано 5&nbsp;из&nbsp;9&nbsp;групп',
+      },
+      4: {
+        btn: 'Показать оставшиеся 2&nbsp;группы из&nbsp;PDF (08&ndash;09) &darr;',
+        progress: 'Показано 7&nbsp;из&nbsp;9&nbsp;групп',
+      },
+      5: {
+        btn: 'Свернуть список к&nbsp;началу &uarr;',
+        progress: 'Показаны все 9&nbsp;групп &middot; 54&nbsp;пункта',
+      },
+    };
+
+    const s3GroupToChunk = {
+      s3Group1: 1,
+      s3Group2: 2,
+      s3Group3: 2,
+      s3Group4: 3,
+      s3Group5: 3,
+      s3Group6: 4,
+      s3Group7: 4,
+      s3Group8: 5,
+      s3Group9: 5,
+    };
+
+    function applyRevealStep(nextStep, shouldScrollTopOnCollapse) {
       if (!s3RevealSheet || !s3RevealToggle) return;
-      s3RevealSheet.classList.toggle('is-expanded', expanded);
-      s3RevealToggle.setAttribute('aria-expanded', String(expanded));
-      s3RevealToggle.innerHTML = expanded
-        ? 'Свернуть дополнительные группы &uarr;'
-        : 'Показать ещё 4&nbsp;группы признаков (16&nbsp;пунктов) &darr;';
-      if (lenis) setTimeout(() => lenis.resize(), 560);
+      const clamped = Math.max(1, Math.min(s3TotalSteps, nextStep));
+      const prevStep = s3Step;
+      s3Step = clamped;
+
+      s3Chunks.forEach((chunk, index) => {
+        const chunkNum = index + 1;
+        const prevState = chunk.dataset.state;
+        const targetState = chunkNum <= s3Step ? 'open' : (chunkNum === s3Step + 1 ? 'peek' : 'hidden');
+        if (prevState === targetState) return;
+
+        // If collapsing from open ("none"), lock current pixel height first so transition animates smoothly
+        if (prevState === 'open') {
+          chunk.style.maxHeight = chunk.scrollHeight + 'px';
+          chunk.offsetHeight; // force reflow
+        }
+
+        chunk.dataset.state = targetState;
+        chunk.setAttribute('aria-hidden', targetState === 'open' ? 'false' : 'true');
+
+        if (targetState === 'open') {
+          chunk.style.maxHeight = chunk.scrollHeight + 'px';
+          const clearLock = () => {
+            if (chunk.dataset.state === 'open') {
+              chunk.style.maxHeight = 'none';
+            }
+          };
+          setTimeout(clearLock, 560);
+        } else {
+          // Clear inline max-height so CSS rules for peek (7.75rem) / hidden (0) take over
+          chunk.style.maxHeight = '';
+        }
+      });
+
+      const meta = s3StepMeta[s3Step];
+      s3RevealToggle.innerHTML = meta.btn;
+      s3RevealToggle.setAttribute('aria-expanded', String(s3Step > 1));
+      if (s3RevealProgress) s3RevealProgress.innerHTML = meta.progress;
+      if (s3RevealCollapse) s3RevealCollapse.hidden = (s3Step === 1 || s3Step === s3TotalSteps);
+
+      if (shouldScrollTopOnCollapse && s3Step === 1 && prevStep > 1) {
+        if (lenis) {
+          lenis.scrollTo(s3RevealSheet, { offset: -40, duration: 0.75 });
+        } else {
+          s3RevealSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      if (lenis) setTimeout(() => lenis.resize(), 580);
     }
 
     if (s3RevealToggle && s3RevealSheet) {
+      // Mark initial peek/hidden chunks as aria-hidden for screen readers
+      s3Chunks.forEach((c, idx) => {
+        c.setAttribute('aria-hidden', idx === 0 ? 'false' : 'true');
+        if (idx === 0) c.style.maxHeight = 'none';
+      });
+
       s3RevealToggle.addEventListener('click', () => {
-        setRevealExpanded(!s3RevealSheet.classList.contains('is-expanded'));
+        if (s3Step < s3TotalSteps) {
+          applyRevealStep(s3Step + 1, false);
+        } else {
+          applyRevealStep(1, true);
+        }
+      });
+    }
+
+    if (s3RevealCollapse) {
+      s3RevealCollapse.addEventListener('click', () => {
+        applyRevealStep(1, true);
       });
     }
 
     document.querySelectorAll('[data-jump-group]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.jumpGroup;
-        if (id !== 's3Group1' && s3RevealSheet && !s3RevealSheet.classList.contains('is-expanded')) {
-          setRevealExpanded(true);
+        const neededChunk = s3GroupToChunk[id] || 1;
+        const needsExpand = neededChunk > s3Step;
+        if (needsExpand) {
+          applyRevealStep(neededChunk, false);
         }
         setTimeout(() => {
           const target = document.getElementById(id);
@@ -3533,7 +3881,7 @@
           } else {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        }, id !== 's3Group1' ? 280 : 40);
+        }, needsExpand ? 320 : 40);
       });
     });
 
