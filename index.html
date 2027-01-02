@@ -234,8 +234,11 @@
       background: #183040;
       color: #fff;
       font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: clip;
     }
 
     /* ==================== COLUMN WIPE PAGE TRANSITION (EXACT 5-COLUMN MATCH) ==================== */
@@ -1367,14 +1370,14 @@
     .appeal {
       position: relative;
       min-height: 100svh;
-      background: #f7f9fa;
+      background: #f2f5f7;
       color: #213746;
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       isolation: isolate;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid rgba(49, 92, 120, 0.14);
+      border-top: 1px solid rgba(49, 92, 120, 0.12);
     }
 
     .appeal__inner {
@@ -1437,7 +1440,7 @@
       width: 20%;
       top: 7.5%;
       transform: translateY(-50%);
-      display: flex;
+      display: none; /* hidden for now; restore display: flex to show */
       align-items: center;
       justify-content: space-between;
       padding: 0 0.5rem;
@@ -1476,53 +1479,21 @@
 
     .ap-mirror-card {
       width: 100%;
-      padding: 2rem 2.125rem;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(0.625rem);
-      -webkit-backdrop-filter: blur(0.625rem);
-      border: 1px solid rgba(49, 92, 120, 0.15);
-      border-radius: 3px;
+      padding: 2.25rem 2.4rem;
+      background: #ffffff;
+      border: 1px solid rgba(49, 92, 120, 0.11);
+      border-radius: 0.35rem;
+      box-shadow: 0 0.75rem 2.25rem rgba(31, 56, 74, 0.055);
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .ap-mirror-card--accent {
-      background: #315c78;
-      color: #f7f9fa;
-      border-color: transparent;
-      box-shadow: 0 1.125rem 2.5rem rgba(33, 64, 85, 0.16);
-    }
-
-    .ap-mirror-card--sand {
-      background: rgba(118, 150, 133, 0.34);
-      border-color: rgba(68, 102, 85, 0.28);
-    }
-
-    .ap-mirror-card--sand .ap-mirror-tag {
-      color: #254638;
-    }
-
-    .ap-mirror-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.84rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #4f7363;
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-
-    .ap-mirror-card--accent .ap-mirror-tag { color: #e5d6c3; }
-
     .ap-mirror-p {
-      font-size: 1.1rem;
-      line-height: 1.64;
+      font-size: 1.12rem;
+      line-height: 1.68;
       color: #213746;
     }
-
-    .ap-mirror-card--accent .ap-mirror-p { color: rgba(247, 249, 250, 0.94); }
 
     .ap-mirror-figure-wrap {
       grid-column: 2;
@@ -1723,66 +1694,28 @@
     .s3h1-band__star--60 { left: 60%; }
     .s3h1-band__star--80 { left: 80%; }
 
-    /* ---- SWISS ASYMMETRY HEADER ALIGNED TO 40% VERTICAL LINE ---- */
-    .s3h1 {
+    /* ---- SECTION 3 HEADER: CLEAN MINIMAL (HEADLINE LEFT 60% · EMPATHETIC NOTE RIGHT 40%, NO CHIPS) ---- */
+    .s3h3 {
       width: 92%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 39.13% 60.87%;
-      align-items: stretch;
+      grid-template-columns: 60.87% 39.13%;
+      align-items: end;
+      padding: 0.5rem 0 0.35rem;
     }
 
-    .s3h1__left {
-      position: relative;
-      padding-right: 3rem;
+    .s3h3__left {
+      padding-right: 3.5rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 1.5rem;
+      align-items: flex-start;
+      gap: 1.25rem;
     }
 
-    /* Standalone Pill + Clean Frosted Glass Note Box (no left accent stripe) */
-    .s3h1__note-box {
-      padding: 1.35rem 1.5rem;
-      border-radius: 0.375rem;
-      background: rgba(20, 42, 32, 0.24);
-      border: 1px solid rgba(247, 249, 250, 0.16);
-      backdrop-filter: blur(0.625rem);
-      -webkit-backdrop-filter: blur(0.625rem);
-      max-width: 28.5rem;
-    }
-
-    .s3h1__note-box .s3h1__lead {
-      margin-bottom: 0.75rem;
-    }
-
-    .s3h1__note-foot {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(242, 226, 204, 0.85);
-    }
-
-    .s3h1__lead {
-      font-size: 0.98rem;
-      line-height: 1.64;
-      color: rgba(247, 249, 250, 0.9);
-      max-width: 27.5rem;
-    }
-
-    .s3h1__right {
-      padding-left: 3rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.375rem;
-    }
-
-    .s3h1__h2 {
+    .s3h3__h2 {
       font-family: var(--display-font);
       font-weight: 400;
-      font-size: 4.35rem;
+      font-size: 4.65rem;
       line-height: 1.05;
       letter-spacing: 0.022em;
       color: #f9fbfc;
@@ -1790,47 +1723,29 @@
       margin: 0;
     }
 
-    .s3h1__chips {
+    .s3h3__right {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      justify-content: flex-end;
     }
 
-    .s3h1__chip {
-      border: 1px solid rgba(247, 249, 250, 0.26);
-      background: rgba(247, 249, 250, 0.08);
-      color: #f7f9fa;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 0.5rem 0.875rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .s3h1__chip:hover {
-      background: rgba(247, 249, 250, 0.2);
-      border-color: #f2e2cc;
-      transform: translateY(-1px);
-    }
-
-    .s3h1__chip--urgent {
-      background: #315c78;
-      border-color: rgba(242, 226, 204, 0.45);
-      color: #f7f9fa;
-    }
-
-    .s3h1__chip--urgent:hover {
-      background: #23465d;
+    .s3h3__note {
+      width: 100%;
+      max-width: 31rem;
+      padding: 1.6rem 1.85rem;
+      border-radius: 0.375rem;
+      background: rgba(20, 42, 32, 0.24);
+      border: 1px solid rgba(247, 249, 250, 0.16);
+      backdrop-filter: blur(0.625rem);
+      -webkit-backdrop-filter: blur(0.625rem);
+      font-size: 1.02rem;
+      line-height: 1.66;
+      color: rgba(247, 249, 250, 0.92);
     }
 
     @media (max-width: 991px) {
-      .s3h1 { width: calc(100% - 36px); grid-template-columns: 1fr; gap: 24px; }
-      .s3h1__left { padding-right: 0; border-bottom: 1px solid rgba(247, 249, 250, 0.18); padding-bottom: 20px; }
-      .s3h1__right { padding-left: 0; }
-      .s3h1-band__star { display: none; }
+      .s3h3 { width: calc(100% - 36px); grid-template-columns: 1fr; gap: 24px; }
+      .s3h3__left { padding-right: 0; }
+      .s3h3__right { justify-content: flex-start; }
     }
 
     .sec3-pdf-link {
@@ -1949,9 +1864,7 @@
     .s3-reveal-sheet {
       width: 92%;
       margin: 0 auto;
-      background: rgba(252, 251, 248, 0.95);
-      backdrop-filter: blur(0.75rem);
-      -webkit-backdrop-filter: blur(0.75rem);
+      background: #fcfbf8;
       border: 1px solid rgba(49, 92, 120, 0.16);
       border-radius: 0.25rem;
       box-shadow: 0 1.625rem 3.75rem rgba(20, 42, 32, 0.18);
@@ -2779,6 +2692,241 @@
       background: rgba(247, 249, 250, 0.22);
     }
 
+    /* ==================== SECTION 4: ДАВАЙТЕ ЗНАКОМИТЬСЯ (FINAL MAGAZINE SPREAD + 2×2 GRID) ==================== */
+    .sec4 {
+      position: relative;
+      width: 100%;
+      overflow-x: clip;
+      background: #f2f5f7;
+      color: #1e3545;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      border-top: 1px solid rgba(49, 92, 120, 0.12);
+    }
+
+    .s4-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(49, 92, 120, 0.08);
+      border: 1px solid rgba(49, 92, 120, 0.18);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #264a63;
+    }
+
+    .s4-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      background: #315c78;
+      color: #f7f9fa;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 0.75rem 1.75rem rgba(33, 64, 85, 0.18);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .s4-cta-btn:hover {
+      transform: translateY(-2px);
+      background: #22445a;
+    }
+
+    .s4v2 {
+      width: 92%;
+      margin: 0 auto;
+      padding: 5.5rem 0 6.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .s4v2__spread {
+      display: grid;
+      grid-template-columns: 39.13% 60.87%;
+      background: #ffffff;
+      border: 1px solid rgba(49, 92, 120, 0.11);
+      border-radius: 0.35rem;
+      overflow: hidden;
+      box-shadow: 0 0.75rem 2.25rem rgba(31, 56, 74, 0.055);
+    }
+
+    .s4v2__visual {
+      background: linear-gradient(180deg, #ece3d5 0%, #e4d8c7 100%);
+      border-right: 1px solid rgba(49, 92, 120, 0.1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 2.75rem 2rem 0;
+    }
+
+    .s4v2__portrait {
+      width: 92%;
+      max-width: 28rem;
+      display: block;
+      filter: drop-shadow(0 1rem 2rem rgba(30, 45, 56, 0.14));
+    }
+
+    .s4v2__editorial {
+      padding: 3.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .s4v2__h2 {
+      font-family: var(--display-font);
+      font-weight: 400;
+      font-size: 4.6rem;
+      line-height: 1.03;
+      letter-spacing: 0.022em;
+      color: #1c384c;
+      margin: 0.9rem 0 1.25rem;
+    }
+
+    .s4v2__lead {
+      font-family: var(--display-font);
+      font-size: 1.95rem;
+      line-height: 1.25;
+      letter-spacing: 0.024em;
+      color: #315c78;
+      margin: 0 0 1.25rem;
+    }
+
+    .s4v2__text {
+      font-size: 1.06rem;
+      line-height: 1.68;
+      color: #2b4456;
+      margin: 0;
+    }
+
+    .s4v2__metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(49, 92, 120, 0.12);
+    }
+
+    .s4v2__metric-val {
+      font-family: var(--display-font);
+      font-size: 2.35rem;
+      line-height: 1.05;
+      color: #1f3c50;
+    }
+
+    .s4v2__metric-lbl {
+      margin-top: 0.35rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #547182;
+      line-height: 1.45;
+    }
+
+    /* Clean Uniform White 2x2 Journey Grid */
+    .s4v2__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .s4v2__card {
+      padding: 2.5rem 2.75rem;
+      border-radius: 0.35rem;
+      background: #ffffff;
+      border: 1px solid rgba(49, 92, 120, 0.11);
+      box-shadow: 0 0.75rem 2.25rem rgba(31, 56, 74, 0.055);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .s4v2__card-title {
+      font-family: var(--display-font);
+      font-weight: 400;
+      font-size: 2.15rem;
+      line-height: 1.14;
+      letter-spacing: 0.024em;
+      color: #1c384c;
+      margin: 0;
+    }
+
+    .s4v2__card p {
+      font-size: 1.04rem;
+      line-height: 1.68;
+      color: #2b4456;
+      margin: 0;
+    }
+
+    .s4v2__footer {
+      display: grid;
+      grid-template-columns: 39.13% 60.87%;
+      background: #ffffff;
+      border: 1px solid rgba(49, 92, 120, 0.11);
+      border-radius: 0.35rem;
+      overflow: hidden;
+      box-shadow: 0 0.75rem 2.25rem rgba(31, 56, 74, 0.055);
+    }
+
+    .s4v2__footer-left {
+      padding: 2.6rem 2.75rem;
+      background: #f5f1e9;
+      border-right: 1px solid rgba(49, 92, 120, 0.11);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .s4v2__footer-left p {
+      font-size: 1.01rem;
+      line-height: 1.66;
+      color: #2b4456;
+      margin: 0;
+    }
+
+    .s4v2__footer-right {
+      padding: 2.6rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.65rem;
+    }
+
+    .s4v2__quote {
+      font-family: var(--display-font);
+      font-size: 2.5rem;
+      line-height: 1.18;
+      letter-spacing: 0.018em;
+      color: #1c384c;
+      margin: 0;
+    }
+
+    @media (max-width: 991px) {
+      .s4v2 { width: calc(100% - 36px); padding: 48px 0 60px; }
+      .s4v2__spread, .s4v2__grid, .s4v2__footer { grid-template-columns: 1fr; }
+      .s4v2__visual, .s4v2__footer-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(49, 92, 120, 0.12);
+      }
+      .s4v2__metrics { grid-template-columns: 1fr; }
+    }
+
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 991px) {
       .hero__note--tl { left: 6%; top: 18%; max-width: 200px; }
@@ -2889,7 +3037,7 @@
         <span class="hero__nav-dot">&middot;</span>
         <a href="#signals">Сигналы</a>
         <span class="hero__nav-dot">&middot;</span>
-        <a href="#" data-demo-wipe>Обо мне</a>
+        <a href="#about">Обо мне</a>
         <span class="hero__nav-dot">&middot;</span>
         <a href="#" data-demo-wipe>Стоимость</a>
         <span class="hero__nav-dot">&middot;</span>
@@ -2938,19 +3086,6 @@
 
   <!-- ==================== SECTION 2: ОБРАЩЕНИЕ К РОДИТЕЛЯМ (FINAL SYMMETRICAL MIRROR) ==================== -->
   <section class="appeal" id="appeal">
-    <div class="sec2__grid" aria-hidden="true">
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-    </div>
-
-    <svg class="sec2__star sec2__star--1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-    <svg class="sec2__star sec2__star--2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-    <svg class="sec2__star sec2__star--3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-    <svg class="sec2__star sec2__star--4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-
     <div class="appeal__inner">
       <div class="ap-mirror-header">
         <div class="sec2__kicker"><span>&#10022;</span> Важно услышать вовремя</div>
@@ -2958,15 +3093,16 @@
       </div>
 
       <div class="ap-mirror-stage">
+        <!-- Hidden for now per request:
         <div class="ap-mirror-bg-num" aria-hidden="true">
           <span>711</span>
           <span class="ap-mirror-bg-num__arrow">&rarr;</span>
           <span>736</span>
         </div>
+        -->
 
         <div class="ap-mirror-slot ap-mirror-slot--1">
-          <div class="ap-mirror-card ap-mirror-card--accent">
-            <span class="ap-mirror-tag">01 &middot; Россия &middot; 2024 &rarr; 2025</span>
+          <div class="ap-mirror-card">
             <p class="ap-mirror-p">
               В&nbsp;2024&nbsp;году в&nbsp;России 711&nbsp;детей и&nbsp;подростков погибли в&nbsp;результате самоубийства. В&nbsp;2025&nbsp;году&nbsp;&mdash; уже 736. За&nbsp;этой статистикой&nbsp;&mdash; тысячи переживших попытку суицида.
             </p>
@@ -2974,8 +3110,7 @@
         </div>
 
         <div class="ap-mirror-slot ap-mirror-slot--3">
-          <div class="ap-mirror-card ap-mirror-card--sand">
-            <span class="ap-mirror-tag">03 &middot; Язык поведения</span>
+          <div class="ap-mirror-card">
             <p class="ap-mirror-p">
               Ребёнку бывает трудно рассказать о&nbsp;своих переживаниях словами, поэтому он&nbsp;говорит со&nbsp;взрослыми через своё поведение. И&nbsp;очень важно услышать его&nbsp;вовремя.
             </p>
@@ -2984,7 +3119,6 @@
 
         <div class="ap-mirror-slot ap-mirror-slot--2">
           <div class="ap-mirror-card">
-            <span class="ap-mirror-tag">02 &middot; Любая семья</span>
             <p class="ap-mirror-p">
               Суицидальные мысли могут возникнуть у&nbsp;ребёнка из&nbsp;любой семьи&nbsp;&mdash; даже у&nbsp;любящей, обеспеченной и&nbsp;внешне благополучной. За&nbsp;хорошими оценками и&nbsp;улыбкой могут скрываться одиночество, тревога и&nbsp;отчаяние.
             </p>
@@ -2993,7 +3127,6 @@
 
         <div class="ap-mirror-slot ap-mirror-slot--4">
           <div class="ap-mirror-card">
-            <span class="ap-mirror-tag">04 &middot; Поддержка спасает</span>
             <p class="ap-mirror-p">
               Психологические проблемы, поначалу кажущиеся обычными, могут постепенно накапливаться и&nbsp;в&nbsp;кризисный момент привести к&nbsp;трагедии. Своевременное внимание и&nbsp;поддержка способны её&nbsp;предотвратить.
             </p>
@@ -3017,53 +3150,19 @@
 
   <!-- ==================== SECTION 3: КАК РАСПОЗНАТЬ ПРИЗНАКИ (DEEP SAGE · WIDE PROGRESSIVE REVEAL) ==================== -->
   <section class="sec2" id="signals">
-    <!-- Exact 5-column symmetrical vertical grid continuing from Hero & Section 2 -->
-    <div class="sec2__grid" aria-hidden="true">
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-      <div class="sec2__grid-col"></div>
-    </div>
-
-    <svg class="sec2__star sec2__star--3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-    <svg class="sec2__star sec2__star--4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-
     <div class="sec2__inner">
-      <!-- Full-Width Edge-to-Edge Top Rule + Swiss Asymmetric Header -->
+      <!-- Clean Top Rule + Minimal Header (Headline Left 60% · Note Right 40%, no chips) -->
       <div class="s3h1-band">
-        <svg class="s3h1-band__star s3h1-band__star--20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-        <svg class="s3h1-band__star s3h1-band__star--40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-        <svg class="s3h1-band__star s3h1-band__star--60" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-        <svg class="s3h1-band__star s3h1-band__star--80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L13.8 10.2L24 12L13.8 13.8L12 24L10.2 13.8L0 12L10.2 10.2Z"/></svg>
-
-        <div class="s3h1">
-          <div class="s3h1__left">
-            <div>
-              <span class="s3-kicker-pill">&#10022; Ориентир для&nbsp;родителей</span>
-            </div>
-            <div class="s3h1__note-box">
-              <p class="s3h1__lead">
-                Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
-              </p>
-              <div class="s3h1__note-foot">9&nbsp;групп &middot; 54&nbsp;признака и&nbsp;фактора риска</div>
-            </div>
-          </div>
-
-          <div class="s3h1__right">
-            <h2 class="s3h1__h2">
+        <div class="s3h3">
+          <div class="s3h3__left">
+            <span class="s3-kicker-pill">&#10022; Ориентир для&nbsp;родителей</span>
+            <h2 class="s3h3__h2">
               Как распознать признаки <span class="s3-accent">суицидальных мыслей</span> у&nbsp;своего ребёнка?
             </h2>
-            <div class="s3h1__chips" aria-label="Быстрый переход к группе признаков">
-              <button class="s3h1__chip" data-jump-group="s3Group1" type="button">01&nbsp;Привычки и&nbsp;учёба</button>
-              <button class="s3h1__chip" data-jump-group="s3Group2" type="button">02&nbsp;Настроение</button>
-              <button class="s3h1__chip" data-jump-group="s3Group3" type="button">03&nbsp;Риски и&nbsp;соцсети</button>
-              <button class="s3h1__chip" data-jump-group="s3Group4" type="button">04&nbsp;Прощание</button>
-              <button class="s3h1__chip s3h1__chip--urgent" data-jump-group="s3Group5" type="button">05&nbsp;Прямые сигналы</button>
-              <button class="s3h1__chip" data-jump-group="s3Group6" type="button">06&nbsp;Поведение (PDF)</button>
-              <button class="s3h1__chip" data-jump-group="s3Group7" type="button">07&nbsp;Ситуации в&nbsp;жизни</button>
-              <button class="s3h1__chip" data-jump-group="s3Group8" type="button">08&nbsp;Симптомы депрессии</button>
-              <button class="s3h1__chip" data-jump-group="s3Group9" type="button">09&nbsp;Самоповреждение</button>
+          </div>
+          <div class="s3h3__right">
+            <div class="s3h3__note">
+              Один признак сам по&nbsp;себе не&nbsp;всегда означает кризис, но&nbsp;если изменения держатся дольше двух недель или&nbsp;сочетаются между собой&nbsp;&mdash; важно не&nbsp;откладывать разговор и&nbsp;поддержку.
             </div>
           </div>
         </div>
@@ -3075,10 +3174,6 @@
         <div class="s3-chunk" data-chunk="1" data-state="open">
           <div class="s3-group" id="s3Group1">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">01 / 09</span>
-                <span class="s3-group__badge">5&nbsp;признаков</span>
-              </div>
               <h3 class="s3-group__title">Изменения привычек и&nbsp;учёбы</h3>
             </div>
             <div class="s3-group__body">
@@ -3098,10 +3193,6 @@
           <!-- Group 02 -->
           <div class="s3-group" id="s3Group2">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">02 / 09</span>
-                <span class="s3-group__badge">4&nbsp;признака</span>
-              </div>
               <h3 class="s3-group__title">Изменения настроения и&nbsp;общения</h3>
             </div>
             <div class="s3-group__body">
@@ -3117,10 +3208,6 @@
           <!-- Group 03 -->
           <div class="s3-group" id="s3Group3">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">03 / 09</span>
-                <span class="s3-group__badge">7&nbsp;признаков</span>
-              </div>
               <h3 class="s3-group__title">Рискованные поступки, творчество и&nbsp;соцсети</h3>
             </div>
             <div class="s3-group__body">
@@ -3140,12 +3227,8 @@
         <!-- CHUNK 3 (Peek on step 2 → Open on step 3+): Groups 04–05 -->
         <div class="s3-chunk" data-chunk="3" data-state="hidden">
           <!-- Group 04 -->
-          <div class="s3-group s3-group--warm" id="s3Group4">
+          <div class="s3-group" id="s3Group4">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">04 / 09</span>
-                <span class="s3-group__badge">особое внимание</span>
-              </div>
               <h3 class="s3-group__title">Необычное прощание</h3>
             </div>
             <div class="s3-group__body">
@@ -3156,12 +3239,8 @@
           </div>
 
           <!-- Group 05 -->
-          <div class="s3-group s3-group--critical" id="s3Group5">
+          <div class="s3-group" id="s3Group5">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">05 / 09</span>
-                <span class="s3-group__badge">критично &middot; 4&nbsp;сигнала</span>
-              </div>
               <h3 class="s3-group__title">Прямые сигналы</h3>
             </div>
             <div class="s3-group__body">
@@ -3175,23 +3254,11 @@
           </div>
         </div>
 
-        <!-- CHUNK 4 (Peek on step 3 → Open on step 4+): Full PDF Checklist Part 1 (Groups 06–07) -->
+        <!-- CHUNK 4 (Peek on step 3 → Open on step 4+): Groups 06–07 -->
         <div class="s3-chunk" data-chunk="4" data-state="hidden">
-          <div class="s3-pdf-divider">
-            <div class="s3-pdf-divider__left">&#10022; Полный перечень &middot; стр.&nbsp;18&ndash;19</div>
-            <div class="s3-pdf-divider__right">
-              <span>Методические рекомендации Минздрава России (ФГБУ &laquo;НМИЦ&nbsp;ПН им.&nbsp;В.&nbsp;М.&nbsp;Бехтерева&raquo;, 2025)</span>
-              <span><strong>4&nbsp;сферы &middot; 33&nbsp;фактора риска</strong></span>
-            </div>
-          </div>
-
-          <!-- Group 06 (PDF Page 18: Особенности поведения обучающегося) -->
+          <!-- Group 06 -->
           <div class="s3-group" id="s3Group6">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">06 / 09</span>
-                <span class="s3-group__badge">7&nbsp;факторов &middot; PDF стр.&nbsp;18</span>
-              </div>
               <h3 class="s3-group__title">Особенности поведения обучающегося</h3>
             </div>
             <div class="s3-group__body">
@@ -3207,13 +3274,9 @@
             </div>
           </div>
 
-          <!-- Group 07 (PDF Page 18: Ситуации в жизни обучающегося) -->
+          <!-- Group 07 -->
           <div class="s3-group" id="s3Group7">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">07 / 09</span>
-                <span class="s3-group__badge">10&nbsp;факторов &middot; PDF стр.&nbsp;18</span>
-              </div>
               <h3 class="s3-group__title">Ситуации в&nbsp;жизни обучающегося</h3>
             </div>
             <div class="s3-group__body">
@@ -3233,15 +3296,11 @@
           </div>
         </div>
 
-        <!-- CHUNK 5 (Peek on step 4 → Open on step 5): Full PDF Checklist Part 2 (Groups 08–09 + Note) -->
+        <!-- CHUNK 5 (Peek on step 4 → Open on step 5): Groups 08–09 + Note -->
         <div class="s3-chunk" data-chunk="5" data-state="hidden">
-          <!-- Group 08 (PDF Pages 18–19: Наличие симптомов депрессии) -->
+          <!-- Group 08 -->
           <div class="s3-group" id="s3Group8">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">08 / 09</span>
-                <span class="s3-group__badge">11&nbsp;симптомов &middot; PDF стр.&nbsp;18&ndash;19</span>
-              </div>
               <h3 class="s3-group__title">Наличие симптомов депрессии</h3>
             </div>
             <div class="s3-group__body">
@@ -3261,13 +3320,9 @@
             </div>
           </div>
 
-          <!-- Group 09 (PDF Page 19: Признаки несуицидального самоповреждающего поведения) -->
-          <div class="s3-group s3-group--warm" id="s3Group9">
+          <!-- Group 09 -->
+          <div class="s3-group" id="s3Group9">
             <div class="s3-group__aside">
-              <div class="s3-group__meta">
-                <span class="s3-group__num">09 / 09</span>
-                <span class="s3-group__badge">5&nbsp;признаков &middot; PDF стр.&nbsp;19</span>
-              </div>
               <h3 class="s3-group__title">Признаки несуицидального самоповреждающего поведения</h3>
             </div>
             <div class="s3-group__body">
@@ -3289,29 +3344,25 @@
             </div>
           </div>
 
-          <!-- Official PDF Footer Note (Page 19) -->
+          <!-- Clinical Note -->
           <div class="s3-pdf-note">
-            <div class="s3-pdf-note__left">&#9888; Важно &middot; стр.&nbsp;19</div>
+            <div class="s3-pdf-note__left">&#9888; Важно</div>
             <div class="s3-pdf-note__right">
               При выявлении вышеописанных признаков необходимо <strong>учитывать их в&nbsp;сочетании</strong> для&nbsp;направления ребёнка к&nbsp;педагогу-психологу (психологу в&nbsp;сфере образования) или медицинскому психологу, который, при необходимости, осуществит дальнейшую маршрутизацию.
             </div>
           </div>
         </div>
 
-        <!-- Step-by-step Progressive Disclosure Action Bar + Original PDF Source -->
+        <!-- Step-by-step Progressive Disclosure Action Bar -->
         <div class="s3-reveal-actions">
           <div class="s3-reveal-controls">
             <button class="s3-reveal-btn" id="s3RevealToggle" type="button" aria-expanded="false">
-              Показать ещё &middot; 2&nbsp;группы (02&ndash;03) &darr;
+              Показать ещё &darr;
             </button>
             <button class="s3-reveal-ghost" id="s3RevealCollapse" type="button" hidden>
               Свернуть &uarr;
             </button>
-            <span class="s3-reveal-progress" id="s3RevealProgress">Показано 1&nbsp;из&nbsp;9&nbsp;групп</span>
           </div>
-          <a class="sec3-pdf-link" href="https://drive.google.com/file/d/14dfiElFMV_zg2EMzb56EwKuDFAtAKHPU/view?usp=drive_link" target="_blank" rel="noopener">
-            Оригинал PDF (стр.&nbsp;18&ndash;19) &#8599;
-          </a>
         </div>
       </div>
 
@@ -3329,6 +3380,90 @@
             Если вас тревожат изменения в&nbsp;поведении ребёнка&nbsp;&mdash; приходите на&nbsp;<strong>бесплатную ознакомительную онлайн-встречу (30&nbsp;мин)</strong>. Вместе разберём причины и&nbsp;определим, как выстроить доверительный разговор и&nbsp;какая помощь нужна вашей семье.
           </p>
           <a class="sec2__cta-btn" href="https://t.me/Shia05" target="_blank" rel="noopener">
+            Записаться на&nbsp;бесплатную консультацию &#8599;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: ДАВАЙТЕ ЗНАКОМИТЬСЯ (FINAL MAGAZINE SPREAD + UNIFORM WHITE 2×2 GRID) ==================== -->
+  <section class="sec4" id="about">
+    <div class="s4v2">
+      <div class="s4v2__spread">
+        <div class="s4v2__visual">
+          <img class="s4v2__portrait" src="assets/about/irina-about.webp" alt="Ирина Шевченко — кризисный психолог" loading="lazy" />
+        </div>
+
+        <div class="s4v2__editorial">
+          <div>
+            <span class="s4-kicker">&#10022; О&nbsp;психологе</span>
+            <h2 class="s4v2__h2">Давайте знакомиться</h2>
+            <p class="s4v2__lead">15&nbsp;лет я&nbsp;изучаю, слушаю и&nbsp;учусь понимать детей.</p>
+            <p class="s4v2__text">
+              За&nbsp;эти годы я&nbsp;прошла путь от&nbsp;психолога в&nbsp;детском саду до&nbsp;кризисного психолога областного психологического центра. Мой профессиональный опыт охватывает все этапы взросления&nbsp;&mdash; от&nbsp;3&nbsp;до&nbsp;18&nbsp;лет.
+            </p>
+          </div>
+
+          <div class="s4v2__metrics">
+            <div>
+              <div class="s4v2__metric-val">15&nbsp;лет</div>
+              <div class="s4v2__metric-lbl">опыта в&nbsp;детской и&nbsp;кризисной психологии</div>
+            </div>
+            <div>
+              <div class="s4v2__metric-val">3&ndash;18&nbsp;лет</div>
+              <div class="s4v2__metric-lbl">все этапы взросления ребёнка</div>
+            </div>
+            <div>
+              <div class="s4v2__metric-val">4&nbsp;этапа</div>
+              <div class="s4v2__metric-lbl">от&nbsp;детского сада до&nbsp;экстренной службы</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4v2__grid">
+        <article class="s4v2__card">
+          <h3 class="s4v2__card-title">Детский сад</h3>
+          <p>
+            Я&nbsp;начинала с&nbsp;самых маленьких: помогала преодолевать страхи, справляться с&nbsp;агрессией, адаптироваться к&nbsp;детскому саду. Тогда я&nbsp;научилась понимать язык детских эмоций, игр и&nbsp;поступков.
+          </p>
+        </article>
+
+        <article class="s4v2__card">
+          <h3 class="s4v2__card-title">Работа в&nbsp;школе</h3>
+          <p>
+            Работа в&nbsp;школе открыла другой мир: первые влюблённости, конфликты, семейные трудности, потеря учебной мотивации. Я&nbsp;увидела, насколько глубоки детские переживания, кажущиеся взрослым незначительными.
+          </p>
+        </article>
+
+        <article class="s4v2__card">
+          <h3 class="s4v2__card-title">Психологический центр</h3>
+          <p>
+            В&nbsp;психологическом центре я&nbsp;столкнулась с&nbsp;более сложными запросами: депрессией, тревожными расстройствами, нарушениями пищевого поведения и&nbsp;психологическими травмами.
+          </p>
+        </article>
+
+        <article class="s4v2__card">
+          <h3 class="s4v2__card-title">Служба экстренной помощи</h3>
+          <p>
+            Последние годы я&nbsp;работаю в&nbsp;службе экстренной психологической помощи областного психологического центра. В&nbsp;моей практике есть ситуации, о&nbsp;которых многим родителям даже страшно подумать: утрата ребёнка, утрата ребёнка вследствие суицида, попытки суицида, пережитое детьми физическое и&nbsp;сексуальное насилие&hellip;
+          </p>
+        </article>
+      </div>
+
+      <div class="s4v2__footer">
+        <div class="s4v2__footer-left">
+          <span class="s4-kicker">&#10022; Особенность опыта</span>
+          <p>
+            Особенность моего профессионального опыта&nbsp;&mdash; глубокое понимание детской психологии на&nbsp;всех этапах взросления: от&nbsp;первых детских страхов до&nbsp;тяжёлых подростковых кризисов. А&nbsp;работа в&nbsp;службе экстренной психологической помощи научила меня замечать тревожные сигналы, которые легко упустить в&nbsp;повседневной жизни.
+          </p>
+        </div>
+        <div class="s4v2__footer-right">
+          <p class="s4v2__quote">
+            &laquo;Я&nbsp;научилась слышать то, что детям трудно выразить словами. И&nbsp;хочу помочь в&nbsp;этом вам.&raquo;
+          </p>
+          <a class="s4-cta-btn" href="https://t.me/Shia05" target="_blank" rel="noopener">
             Записаться на&nbsp;бесплатную консультацию &#8599;
           </a>
         </div>
@@ -3414,31 +3549,19 @@
     }
     syncTransitionColors();
 
-    // Exact Osmo Lenis Smooth Scroll setup (synced with GSAP ticker)
+    // Standard Lenis Smooth Scroll (native autoRaf — instant first-frame response)
     let lenis = null;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (typeof window.Lenis !== 'undefined' && !prefersReducedMotion) {
       lenis = new Lenis({
-        lerp: 0.165,
-        wheelMultiplier: 1.25,
+        autoRaf: true,
+        lerp: 0.12,
+        wheelMultiplier: 1,
         smoothWheel: true,
       });
       window.lenis = lenis;
 
-      if (window.gsap) {
-        gsap.ticker.add((time) => {
-          lenis.raf(time * 1000);
-        });
-        gsap.ticker.lagSmoothing(0);
-      } else {
-        function raf(time) {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-      }
-
-      // Smooth anchor scrolling via Lenis (e.g. clicking "Сигналы")
+      // Smooth anchor scrolling via Lenis (e.g. clicking "Сигналы", "Обо мне")
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (e) => {
           const href = anchor.getAttribute('href');
@@ -3446,7 +3569,7 @@
           const target = document.querySelector(href);
           if (target) {
             e.preventDefault();
-            lenis.scrollTo(target, { duration: 1.15 });
+            lenis.scrollTo(target, { duration: 1.05 });
           }
         });
       });
@@ -3688,11 +3811,33 @@
           }
         }
 
-        if (!prefersReduced) {
-          requestAnimationFrame(frame);
+        if (!prefersReduced && heroVisible) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          rafId = 0;
         }
       }
-      requestAnimationFrame(frame);
+
+      let heroVisible = true;
+      let rafId = requestAnimationFrame(frame);
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+          if (heroVisible) {
+            last = performance.now();
+            if (!rafId && !prefersReduced) rafId = requestAnimationFrame(frame);
+            if (fgVideo && fgVideo.paused) fgVideo.play().catch(() => {});
+          } else {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+            if (fgVideo && !fgVideo.paused) fgVideo.pause();
+          }
+        }, { threshold: 0.01 });
+        io.observe(hero);
+      }
     })();
 
     // Subtle mouse parallax on foreground botanicals
@@ -3746,104 +3891,124 @@
       }
     });
 
-    // Section 3 (Warning signs + Full PDF pages 18-19) — Step-by-Step Progressive Reveal & Quick-Jump
+    // Section 3 (Warning signs) — Smooth Step-by-Step Progressive Reveal & Jank-Free Collapse
     const s3RevealSheet = document.getElementById('s3RevealSheet');
     const s3RevealToggle = document.getElementById('s3RevealToggle');
     const s3RevealCollapse = document.getElementById('s3RevealCollapse');
-    const s3RevealProgress = document.getElementById('s3RevealProgress');
     const s3Chunks = s3RevealSheet ? Array.from(s3RevealSheet.querySelectorAll('.s3-chunk')) : [];
     const s3TotalSteps = s3Chunks.length; // 5 chunks -> 9 groups total
     let s3Step = 1;
+    let s3AnimatingCollapse = false;
 
     const s3StepMeta = {
-      1: {
-        btn: 'Показать ещё &middot; 2&nbsp;группы (02&ndash;03) &darr;',
-        progress: 'Показано 1&nbsp;из&nbsp;9&nbsp;групп',
-      },
-      2: {
-        btn: 'Показать ещё &middot; прощание и&nbsp;прямые сигналы (04&ndash;05) &darr;',
-        progress: 'Показано 3&nbsp;из&nbsp;9&nbsp;групп',
-      },
-      3: {
-        btn: 'Показать ещё &middot; полный перечень из&nbsp;PDF (06&ndash;07) &darr;',
-        progress: 'Показано 5&nbsp;из&nbsp;9&nbsp;групп',
-      },
-      4: {
-        btn: 'Показать оставшиеся 2&nbsp;группы из&nbsp;PDF (08&ndash;09) &darr;',
-        progress: 'Показано 7&nbsp;из&nbsp;9&nbsp;групп',
-      },
-      5: {
-        btn: 'Свернуть список к&nbsp;началу &uarr;',
-        progress: 'Показаны все 9&nbsp;групп &middot; 54&nbsp;пункта',
-      },
+      1: { btn: 'Показать ещё &darr;' },
+      2: { btn: 'Показать ещё &darr;' },
+      3: { btn: 'Показать ещё &darr;' },
+      4: { btn: 'Показать ещё &darr;' },
+      5: { btn: 'Свернуть &uarr;' },
     };
 
-    const s3GroupToChunk = {
-      s3Group1: 1,
-      s3Group2: 2,
-      s3Group3: 2,
-      s3Group4: 3,
-      s3Group5: 3,
-      s3Group6: 4,
-      s3Group7: 4,
-      s3Group8: 5,
-      s3Group9: 5,
-    };
-
-    function applyRevealStep(nextStep, shouldScrollTopOnCollapse) {
-      if (!s3RevealSheet || !s3RevealToggle) return;
-      const clamped = Math.max(1, Math.min(s3TotalSteps, nextStep));
-      const prevStep = s3Step;
-      s3Step = clamped;
-
-      s3Chunks.forEach((chunk, index) => {
-        const chunkNum = index + 1;
-        const prevState = chunk.dataset.state;
-        const targetState = chunkNum <= s3Step ? 'open' : (chunkNum === s3Step + 1 ? 'peek' : 'hidden');
-        if (prevState === targetState) return;
-
-        // If collapsing from open ("none"), lock current pixel height first so transition animates smoothly
-        if (prevState === 'open') {
-          chunk.style.maxHeight = chunk.scrollHeight + 'px';
-          chunk.offsetHeight; // force reflow
-        }
-
-        chunk.dataset.state = targetState;
-        chunk.setAttribute('aria-hidden', targetState === 'open' ? 'false' : 'true');
-
-        if (targetState === 'open') {
-          chunk.style.maxHeight = chunk.scrollHeight + 'px';
-          const clearLock = () => {
-            if (chunk.dataset.state === 'open') {
-              chunk.style.maxHeight = 'none';
-            }
-          };
-          setTimeout(clearLock, 560);
-        } else {
-          // Clear inline max-height so CSS rules for peek (7.75rem) / hidden (0) take over
-          chunk.style.maxHeight = '';
-        }
-      });
-
-      const meta = s3StepMeta[s3Step];
-      s3RevealToggle.innerHTML = meta.btn;
-      s3RevealToggle.setAttribute('aria-expanded', String(s3Step > 1));
-      if (s3RevealProgress) s3RevealProgress.innerHTML = meta.progress;
-      if (s3RevealCollapse) s3RevealCollapse.hidden = (s3Step === 1 || s3Step === s3TotalSteps);
-
-      if (shouldScrollTopOnCollapse && s3Step === 1 && prevStep > 1) {
-        if (lenis) {
-          lenis.scrollTo(s3RevealSheet, { offset: -40, duration: 0.75 });
-        } else {
-          s3RevealSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function syncLenisDuringTransition(durationMs) {
+      if (!lenis) return;
+      const start = performance.now();
+      function tick(now) {
+        lenis.resize();
+        if (now - start < durationMs) {
+          requestAnimationFrame(tick);
         }
       }
+      requestAnimationFrame(tick);
+    }
 
-      if (lenis) setTimeout(() => lenis.resize(), 580);
+    function runChunkStates(targetStep) {
+      s3Step = Math.max(1, Math.min(s3TotalSteps, targetStep));
+
+      // Pass 1: freeze pixel heights of any currently open chunks that will shrink
+      const transitions = s3Chunks.map((chunk, index) => {
+        const chunkNum = index + 1;
+        const prevState = chunk.dataset.state;
+        const nextState = chunkNum <= s3Step ? 'open' : (chunkNum === s3Step + 1 ? 'peek' : 'hidden');
+        if (prevState !== nextState && prevState === 'open') {
+          chunk.style.maxHeight = chunk.scrollHeight + 'px';
+        }
+        return { chunk, prevState, nextState };
+      });
+
+      // Single synchronous reflow so browser registers frozen start heights
+      if (s3RevealSheet) s3RevealSheet.offsetHeight;
+
+      // Pass 2: apply target states & explicit heights in next frame for zero snap/jank
+      requestAnimationFrame(() => {
+        const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        const peekPx = Math.round(7.75 * rootPx);
+
+        transitions.forEach(({ chunk, prevState, nextState }) => {
+          if (prevState === nextState) return;
+          chunk.dataset.state = nextState;
+          chunk.setAttribute('aria-hidden', nextState === 'open' ? 'false' : 'true');
+
+          if (nextState === 'open') {
+            chunk.style.maxHeight = chunk.scrollHeight + 'px';
+            setTimeout(() => {
+              if (chunk.dataset.state === 'open') {
+                chunk.style.maxHeight = 'none';
+              }
+            }, 580);
+          } else if (nextState === 'peek') {
+            chunk.style.maxHeight = peekPx + 'px';
+            setTimeout(() => {
+              if (chunk.dataset.state === 'peek') {
+                chunk.style.maxHeight = '';
+              }
+            }, 580);
+          } else {
+            chunk.style.maxHeight = '0px';
+            setTimeout(() => {
+              if (chunk.dataset.state === 'hidden') {
+                chunk.style.maxHeight = '';
+              }
+            }, 580);
+          }
+        });
+
+        const meta = s3StepMeta[s3Step];
+        s3RevealToggle.innerHTML = meta.btn;
+        s3RevealToggle.setAttribute('aria-expanded', String(s3Step > 1));
+        if (s3RevealCollapse) s3RevealCollapse.hidden = (s3Step === 1 || s3Step === s3TotalSteps);
+        syncLenisDuringTransition(620);
+      });
+    }
+
+    function collapseRevealSmoothly() {
+      if (!s3RevealSheet || s3Step === 1 || s3AnimatingCollapse) return;
+      const rect = s3RevealSheet.getBoundingClientRect();
+
+      // If user scrolled far down inside the expanded list, smoothly glide to top of sheet FIRST,
+      // then fold chunks 2-5 cleanly below the viewport edge so scroll clamp never fights height shrink!
+      if (rect.top < -80) {
+        s3AnimatingCollapse = true;
+        if (lenis) {
+          lenis.scrollTo(s3RevealSheet, {
+            offset: -48,
+            duration: 0.65,
+            onComplete: () => {
+              runChunkStates(1);
+              setTimeout(() => { s3AnimatingCollapse = false; }, 600);
+            },
+          });
+        } else {
+          s3RevealSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => {
+            runChunkStates(1);
+            setTimeout(() => { s3AnimatingCollapse = false; }, 600);
+          }, 520);
+        }
+      } else {
+        runChunkStates(1);
+      }
     }
 
     if (s3RevealToggle && s3RevealSheet) {
-      // Mark initial peek/hidden chunks as aria-hidden for screen readers
       s3Chunks.forEach((c, idx) => {
         c.setAttribute('aria-hidden', idx === 0 ? 'false' : 'true');
         if (idx === 0) c.style.maxHeight = 'none';
@@ -3851,39 +4016,18 @@
 
       s3RevealToggle.addEventListener('click', () => {
         if (s3Step < s3TotalSteps) {
-          applyRevealStep(s3Step + 1, false);
+          runChunkStates(s3Step + 1);
         } else {
-          applyRevealStep(1, true);
+          collapseRevealSmoothly();
         }
       });
     }
 
     if (s3RevealCollapse) {
       s3RevealCollapse.addEventListener('click', () => {
-        applyRevealStep(1, true);
+        collapseRevealSmoothly();
       });
     }
-
-    document.querySelectorAll('[data-jump-group]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.jumpGroup;
-        const neededChunk = s3GroupToChunk[id] || 1;
-        const needsExpand = neededChunk > s3Step;
-        if (needsExpand) {
-          applyRevealStep(neededChunk, false);
-        }
-        setTimeout(() => {
-          const target = document.getElementById(id);
-          if (!target) return;
-          if (lenis) {
-            lenis.resize();
-            lenis.scrollTo(target, { offset: -40, duration: 0.9 });
-          } else {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, needsExpand ? 320 : 40);
-      });
-    });
 
     const navDrawer = document.getElementById('navDrawer');
     document.getElementById('menuOpenBtn').addEventListener('click', () => {
